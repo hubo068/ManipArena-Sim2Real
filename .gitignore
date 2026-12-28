@@ -1,0 +1,35 @@
+# Local research data and working outputs
+data/
+raw/
+cache/
+archives/
+logs/
+inbox_*/
+*.zip
+*.tar.gz
+*.parquet
+*.mp4
+*.npy
+*.npz
+*.pt
+*.ckpt
+*.usd
+*.part*
+reports/*.html
+
+# Local configuration and credentials
+.env
+.env.*
+*.pem
+*.key
+*.token
+*.local.json
+.ssh/
+.huggingface/
+
+# Python and editor artifacts
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.DS_Store
