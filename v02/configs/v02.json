@@ -1,0 +1,22 @@
+{
+  "repo": "ManipArena/maniparena-dataset",
+  "new": "2bbd124d4554bccbf12a2ec115176cca09612c55",
+  "old": "5d8f49f5ea074c4a7f41661d4d97dfca11d555b4",
+  "tasks": {
+    "put_blocks_to_color": [
+      50,
+      501
+    ],
+    "pick_fruits_into_basket": [
+      50,
+      501
+    ],
+    "press_button_in_order": [
+      60,
+      660
+    ]
+  },
+  "source": "https://huggingface.co",
+  "public_index": "https://huggingface.co",
+  "seed": 261228
+}

@@ -1,0 +1,22 @@
+{
+  "base": "$MANIPARENA_DATA",
+  "main": "$HJEPA_ROOT",
+  "split_sha256": "edeb4fd0b152b7103dc3b5dc5165968192c5953f9da138545db31b71832776e3",
+  "norm_sha256": "9a35f0e3b28ff486acf38162938390f66fcff44cf2f13a6b8720ca97a9665b0f",
+  "tasks": {
+    "blocks": "execution_reasoning/put_blocks_to_color",
+    "fruit": "semantic_reasoning/pick_fruits_into_basket",
+    "buttons": "semantic_reasoning/press_button_in_order"
+  },
+  "seed": 261228,
+  "vision_episodes": 24,
+  "vision_fractions": [
+    0,
+    0.33,
+    0.66,
+    0.9
+  ],
+  "record_hz": 20,
+  "control_hz": 30,
+  "packet": 5
+}

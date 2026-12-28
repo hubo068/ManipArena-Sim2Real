@@ -1,0 +1,9 @@
+# Tested on Python 3.11; pxr/USD is optional and runs in a separate environment.
+numpy>=1.26
+scipy>=1.11
+av>=12
+opencv-python-headless>=4.9
+pyarrow>=16
+requests>=2.31
+markdown-it-py>=3
+huggingface-hub>=0.30
