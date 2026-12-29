@@ -178,8 +178,9 @@ def video(source, t, sample):
         fps = float(stream.average_rate)
         check(stream.width > 0 and stream.height > 0 and fps > 0, "invalid camera stream")
         profile = f"{stream.width}x{stream.height}@{stream.average_rate}:{stream.codec_context.name}"
-        targets = [t[round((len(t)-1)*r)]-t[0] for r in FRACTIONS] if sample else []
-        start, values, ticks = None, [], []
+        # Use absolute display timestamps, as for V0.1. Do not hide a camera start offset.
+        targets = [t[round((len(t)-1)*r)] for r in FRACTIONS] if sample else []
+        values, ticks = [], []
         # Demux to EOF for every stream, including the tail after the last image.
         # Decode only the selected videos, using the same relative targets as before.
         for packet in f.demux(stream):
@@ -190,12 +191,10 @@ def video(source, t, sample):
             for frame in packet.decode():
                 if frame.pts is None:
                     continue
-                if start is None:
-                    start = frame.time
-                err = frame.time - start - targets[len(values)]
+                err = frame.time - targets[len(values)]
                 if err < -.5/fps:
                     continue
-                check(err <= .5/fps+1e-6, ("missing sampled frame", getattr(source, "name", "memory"), err))
+                check(abs(err) < .5/fps, ("missing sampled frame", getattr(source, "name", "memory"), err))
                 values.append(visual(frame.to_ndarray(format="rgb24")))
                 if len(values) == len(targets):
                     break
@@ -333,6 +332,12 @@ def self_test():
           "synthetic video")
     _, n, v, err, dup = video(BytesIO(content), t[:-1], False)
     check(n == 20 and err < 1e-6 and dup == 0 and v is None, "demux without decoding")
+    try:
+        video(BytesIO(content), t-.05, True)
+    except ValueError as e:
+        check("missing sampled frame" in str(e), "unexpected sampling error")
+    else:
+        raise AssertionError("fixed clock offset went undetected")
     print("OK in-memory Parquet, trajectory, demux, presentation clock and sampled images")
 
 

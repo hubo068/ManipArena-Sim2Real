@@ -76,6 +76,25 @@ bash run02.sh tables --write
 bash run02.sh intervals --write
 ```
 
+### 元数据、数值表和相机核验
+
+全部文件到齐并完成上述步骤后执行以下命令。各阶段只向本地 `data/` 写入结果。
+
+```bash
+bash run02.sh metadata
+bash run02.sh numeric
+bash run02.sh overlap
+bash run02.sh aspect
+bash run02.sh report --check-only
+bash run02.sh report
+```
+
+- `metadata` 独立校验 12 个元数据文件，比较按文件量和按时长选择的分段点，复核统计向量的实际宽度及按钮指令构成。
+- `numeric` 解析所有 1,662 个表，复算前 14 列统计量、时间网格、标签移位、夹爪重复列、运动步幅及五步时钟偏差，检查跨版本整轨重合。
+- `aspect` 按训练白名单复用前视相机抽样，比较固定缩放和等比缩放。该步骤需要原有训练数据和分区，重算结果必须复现既有基线。用 `--self-test` 可先用合成输入测试。
+
+视频仍在下载时可以先独立核对数值。仅当全部元数据和轨迹表已到齐，才可在中转端运行 `python -B src/numeric02.py --pack` 生成 `cache/sim_tables02.zip`，再把此受限临时文件传至计算端同名位置。计算端运行 `bash run02.sh numeric --from-bundle`，逐项验证后在内存中读取，生成 `data/numeric_preview02.json`。默认全量运行会重新读取原文件并逐项比较两次结果。该临时文件不进入仓库。
+
 ### 排除重新封装与编号变化的影响
 
 `bash run02.sh overlap --old-only` 仅核对旧版仿真轨迹内容。完成上述全量核验后用 `bash run02.sh overlap` 比较新旧版末端状态、全状态以及状态与动作的整轨摘要。脚本对输入表重新验证文件对象，按任务跨编号匹配，结果存入 `data/overlap02.json`。这项比较不检测近似重复。
