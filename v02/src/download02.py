@@ -63,6 +63,22 @@ def check_transfer_tree(items):
             p=Path(folder)/name
             if p.is_symlink() or p.resolve()!=p or p not in (dirs if name in children else allowed):
                 raise SystemExit('Unexpected entry in transfer directory. Upload stopped.')
+
+def note(phase, code='', verified=0, size=0):
+    """Record only state labels and totals, even if the terminal closes before preflight."""
+    if phase not in ('waiting','checking','downloading','stopped','complete'):
+        raise ValueError('unknown phase')
+    if not re.fullmatch(r'(?:|HTTP_\d{3}|storage_HTTP_\d{3}|[a-zA-Z]+Error|'
+                        r'cancelled|invalid_format|missing_login|invalid_existing|'
+                        r'invalid_response|incomplete|disk_full|unavailable|unexpected)',code):
+        code='unexpected'
+    target=root/'data'/'transfer_status.json'
+    status=dict(utc=datetime.datetime.now(datetime.timezone.utc).isoformat(),phase=phase,
+                code=code,verified=int(verified),bytes=int(size),revision=rev)
+    part=target.with_suffix('.part'+str(os.getpid()))
+    part.write_text(json.dumps(status),encoding='ascii')
+    part.replace(target)
+
 def oid(data):
     return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\x00'+data).hexdigest()
 def valid(data,n,expected):
@@ -100,7 +116,9 @@ def ask_local():
             '仅向 huggingface.co 请求 ManipArena/maniparena-dataset。\n'
             '令牌不写入磁盘，不传送到服务器。确认后开始下载 1,662 条仿真示范。',
             show='*',parent=window)
-        if not answer:raise SystemExit('Cancelled locally')
+        if not answer:
+            note('stopped','cancelled')
+            raise SystemExit('Cancelled locally')
         return answer.strip()
     finally:window.destroy()
 
@@ -172,15 +190,26 @@ def main():
     assert len(first)==3
     if args.probe:items=first
     if not args.check:
+        if not args.probe:note('waiting')
         token=ask_local() if args.dialog else auth(args.prompt)
         if token and not re.fullmatch(r'hf_[A-Za-z0-9_-]+',token):
+            if not args.probe:note('stopped','invalid_format')
             raise SystemExit('Invalid HF token format')
     if not args.check and not args.probe:
-        if not token:raise SystemExit('Official read access is required. Use hf auth login or --prompt.')
-        if shutil.disk_usage(root).free<sum(n for p,n,_ in items if not (base/p).exists())+2**30:raise SystemExit('Insufficient space')
+        if not token:
+            note('stopped','missing_login')
+            raise SystemExit('Official read access is required. Use hf auth login or --prompt.')
+        note('checking')
+        print('Checking official dataset access and free space...',flush=True)
+        if shutil.disk_usage(root).free<sum(n for p,n,_ in items if not (base/p).exists())+2**30:
+            note('stopped','disk_full')
+            raise SystemExit('Insufficient space')
         for item in first:
             status=fetch(item)
-            if not status.startswith('verified'):raise SystemExit('Preflight: '+status)
+            if not status.startswith('verified'):
+                note('stopped',status)
+                raise SystemExit('Preflight: '+status)
+        note('downloading')
     stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
     name='probe' if args.probe else 'on_disk' if args.check else 'transfer'
     result=dict(timestamp=stamp,repo=cfg['repo'],revision=rev,mode=name,requested=len(items),results={},verified_bytes=0)
@@ -190,11 +219,23 @@ def main():
             counts[s]+=1
             if s.startswith('verified'):result['verified_bytes']+=item[1]
             if not s.startswith('verified'):result['results'][item[0]]=s
-            if (i in (1,12) or i%50==0) and not args.check:print(i,dict(counts),result['verified_bytes'],flush=True)
+            if (i in (1,12) or i%50==0) and not args.check:
+                print(i,dict(counts),result['verified_bytes'],flush=True)
+                if name=='transfer':note('downloading','',i-len(result['results']),result['verified_bytes'])
     token=None
     result['counts']=dict(counts)
     (root/'data'/(name+'.json')).write_text(json.dumps(result,indent=1))
     print(name,dict(counts),result['verified_bytes'],flush=True)
+    if name=='transfer':
+        errors=result['results']
+        note('stopped' if errors else 'complete', 'incomplete' if errors else '',
+             len(items)-len(errors),result['verified_bytes'])
     if result['results']:raise SystemExit(2)
     if args.check:check_transfer_tree(items)
-if __name__=='__main__':main()
+if __name__=='__main__':
+    try:main()
+    except (KeyboardInterrupt,Exception) as exc:
+        if globals().get('args') and not (args.check or args.probe):
+            note('stopped','cancelled' if isinstance(exc,KeyboardInterrupt) else type(exc).__name__)
+        raise SystemExit('Download stopped: '+type(exc).__name__) from None
+    finally:token=None

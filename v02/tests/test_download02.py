@@ -169,6 +169,32 @@ class DownloadTests(unittest.TestCase):
         self.d.auth.assert_not_called()
         self.net.open.assert_not_called()
 
+    def test_preflight_state_never_logs_credentials_or_signed_urls(self):
+        self.fake_index()
+        original = self.d.token
+        self.d.auth = Mock(return_value=original)
+        self.net.open.side_effect = HTTPError(
+            "https://huggingface.co/path?secret=fixture", 403, "denied", {}, BytesIO())
+        output = StringIO()
+        with patch.object(sys, "argv", ["download02"]), redirect_stdout(output):
+            with self.assertRaisesRegex(SystemExit, "Preflight: HTTP_403"):
+                self.d.main()
+        log = (self.d.root / "data/transfer_status.json").read_text()
+        self.assertEqual(json.loads(log)["phase"], "stopped")
+        self.assertEqual(json.loads(log)["code"], "HTTP_403")
+        self.assertNotIn(original, output.getvalue() + log)
+        self.assertNotIn("secret=fixture", output.getvalue() + log)
+
+    def test_missing_and_malformed_input_stop_before_connection(self):
+        self.fake_index()
+        for answer, code in [("", "missing_login"), ("invalid value", "invalid_format")]:
+            self.d.auth = Mock(return_value=answer)
+            with patch.object(sys, "argv", ["download02"]), self.assertRaises(SystemExit):
+                self.d.main()
+            log = (self.d.root / "data/transfer_status.json").read_text()
+            self.assertEqual(json.loads(log)["code"], code)
+        self.net.open.assert_not_called()
+
     def test_probe_does_not_log_credentials(self):
         self.fake_index()
         dummy = self.d.token
