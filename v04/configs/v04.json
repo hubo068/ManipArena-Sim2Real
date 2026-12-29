@@ -1,0 +1,44 @@
+{
+  "partition_sha256": "e089ea6c80842ffd8672e6e8a9bbaa3aeb5c721b74e8a6dce6e8dc7c55509909",
+  "tasks": [
+    "blocks",
+    "fruit",
+    "buttons"
+  ],
+  "train_domain": "new",
+  "modes": [
+    "ee",
+    "aligned",
+    "raw"
+  ],
+  "history": [
+    "delta",
+    "single"
+  ],
+  "seeds": [
+    261230,
+    261231,
+    261232
+  ],
+  "hidden": 96,
+  "steps": 2400,
+  "batch": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "log_every": 400,
+  "loss_beta": 1,
+  "xyz_floor_m": 0.001,
+  "rot_floor_rad": 0.002,
+  "jaw_floor": 0.05,
+  "bootstrap_seed": 261230,
+  "bootstrap_repeats": 2000,
+  "primary": "delta t+1 XYZ, mean within episode then uniform episodes",
+  "evaluation": [
+    "new",
+    "real"
+  ],
+  "horizons": [
+    1,
+    5
+  ]
+}
