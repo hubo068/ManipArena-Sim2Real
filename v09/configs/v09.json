@@ -1,0 +1,61 @@
+{
+  "prior": "bcfffd80cf5afea973898950676803407337ac92a566aa6eedd0dca0f867eff0",
+  "partition": "e089ea6c80842ffd8672e6e8a9bbaa3aeb5c721b74e8a6dce6e8dc7c55509909",
+  "scope": "97cb8aa170cd86358c82a1e45a1351f8e6c5fcdfda1d26108fc1e91ee0284cae",
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "tasks": {
+    "blocks": [
+      "ee",
+      "dq"
+    ],
+    "fruit": [
+      "ee",
+      "dq",
+      "rare",
+      "placebo"
+    ],
+    "buttons": [
+      "ee",
+      "dq",
+      "mask_dq"
+    ]
+  },
+  "source": "new_fit",
+  "subsets": [
+    "new_check",
+    "real_check",
+    "real_fit"
+  ],
+  "horizons": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "steps": 2400,
+  "batch": 256,
+  "bootstrap": 4000,
+  "bootstrap_seed": 261270,
+  "replace": 64,
+  "cell_m": 0.05,
+  "cell_deg": 30,
+  "speed_m": [
+    0.001,
+    0.005
+  ],
+  "velocity": [
+    1,
+    0.5,
+    0,
+    0
+  ],
+  "primary": "Seven paired terminal seeds. Blocks t+10 tail D-E using frozen simulation P95. Fruit t+10 rare-D on unmatched real_check samples (32 per trajectory), plus placebo control. Never select a checkpoint on these evaluations."
+}
