@@ -1,0 +1,52 @@
+{
+  "source_config": "aa9eca9403a51ab81d32ebde8889eb54a561f5bcb466125c41e8d182e4d75d4e",
+  "scope": "97cb8aa170cd86358c82a1e45a1351f8e6c5fcdfda1d26108fc1e91ee0284cae",
+  "partition": "e089ea6c80842ffd8672e6e8a9bbaa3aeb5c721b74e8a6dce6e8dc7c55509909",
+  "seeds": [
+    261250,
+    261251,
+    261252
+  ],
+  "steps": 2400,
+  "batch": 256,
+  "source": "new_fit",
+  "subsets": [
+    "new_check",
+    "real_check",
+    "real_fit"
+  ],
+  "tasks": {
+    "blocks": "raw",
+    "fruit": "raw",
+    "buttons": "relative"
+  },
+  "common": [
+    "ee",
+    "dq",
+    "aligned"
+  ],
+  "horizons": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "jaw_threshold": 0.25,
+  "bootstrap": 2000,
+  "bootstrap_seed": 261250,
+  "primary": "real_check, averaged fixed seeds and equal episodes: dq vs ee at 10 steps, XYZ replay at 30 Hz and button sensitivity at 10 steps. real_fit is a separate descriptive repeat.",
+  "button_only": [
+    "mask_ee",
+    "mask_dq"
+  ],
+  "velocity": [
+    1,
+    0.5,
+    0,
+    0
+  ],
+  "source_hz": 20,
+  "tick_hz": 30,
+  "packet_frames": 5,
+  "stress_amplitude": 0.1
+}
