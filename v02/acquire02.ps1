@@ -1,4 +1,4 @@
-param([Parameter(Mandatory)][string]$Server,[Parameter(Mandatory)][string]$Remote,[switch]$UseExistingLogin,[switch]$UploadOnly,[switch]$CheckSetup)
+param([Parameter(Mandatory)][string]$Server,[Parameter(Mandatory)][string]$Remote,[switch]$UseExistingLogin,[switch]$Dialog,[switch]$UploadOnly,[switch]$CheckSetup)
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath $PSScriptRoot
 $conf = Get-Content -LiteralPath "$PSScriptRoot/configs/v02.json" -Raw | ConvertFrom-Json
@@ -14,12 +14,14 @@ if ($CheckSetup) {
 }
 if (!$UploadOnly) {
     $loginArgs=@()
-    if (!$UseExistingLogin) {$loginArgs=@('--prompt')}
+    if ($Dialog) {$loginArgs=@('--dialog')}
+    elseif (!$UseExistingLogin) {$loginArgs=@('--prompt')}
     python -B -X utf8 src/download02.py @loginArgs
     if ($LASTEXITCODE) {throw 'No transfer. Verify that the HF account has dataset read permission.'}
 }
 python -B -X utf8 src/download02.py --check
 if ($LASTEXITCODE) {throw 'Local dataset is incomplete.'}
+Write-Output 'Local verification complete. Starting limited-rate transfer.'
 $batch='inbox_'+[guid]::NewGuid().ToString('N')
 ssh @flags $server "cd $remote && test -f src/promote02.py && mkdir $batch"
 if ($LASTEXITCODE) {throw 'Staging failed'}

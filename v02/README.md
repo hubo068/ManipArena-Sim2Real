@@ -41,3 +41,23 @@ bash run02.sh report
 ## 可选的 Windows 中转
 
 如服务器直连不可用，可在本机 v02 下用 PowerShell 执行 `./acquire02.ps1 -Server <SSH别名> -Remote <远端绝对路径/v02>`。两端需先准备相同代码和公开清单，远端默认 Python 环境需包含依赖。SSH 主机密钥必须预先确认。使用 `-CheckSetup` 仅做本地清单检查，`-UseExistingLogin` 使用本机已有登录。上传只包含固定版本 sim 子目录，暂存区经完整性检查后通过硬链接接入，拒绝覆盖不同内容。完整受限下载与上传流程尚未实测。
+
+## Hugging Face 只读授权
+
+1. 使用个人账号登录 [ManipArena 数据集页](https://huggingface.co/datasets/ManipArena/maniparena-dataset)，阅读条款并按要求提交资料。数据集页面说明会自动批准。已获访问权限的账号可跳过此步。
+2. 使用同一账号打开[限定数据集的令牌创建页](https://huggingface.co/settings/tokens/new?tokenType=fineGrained&displayName=ManipArena-Sim02&repos=dataset%3AManipArena%2Fmaniparena-dataset&repoPermissions=repo.content.read)，在创建前检查已选中该数据集，且只有读取文件内容的权限。预填范围由 [Hugging Face 令牌文档](https://huggingface.co/docs/hub/security-tokens) 定义。令牌权限不能替代账号授权。
+3. Windows 中转脚本加 `-Dialog`，在本机输入框粘贴只读令牌。下载器也支持 `--dialog` 和交互终端 `--prompt`。不要把令牌写进命令、聊天或代码。令牌只发给官方站点，重定向到其他主机时不携带它。中转只上传通过检查的仿真文件。完成后可从个人设置撤销临时令牌。
+4. 出现 401 或 403 时停止并检查账号权限和令牌范围。重新运行会复核已完成文件。上传前若校验失败，不会启动远端分析。已下载并复查完整时可用 `-UploadOnly` 重试上传。
+
+## 复核和生成对照表
+
+在 `v02/` 运行以下命令。前两项只使用合成输入。最后两项需要全部文件已经核验，且完成 `compare`、`profile`、`verify`。只生成汇总表，不能代替核对实验结论。
+
+```bash
+python -B -m unittest discover -s tests -p 'test_download02.py'
+bash run02.sh tables --self-test
+bash run02.sh tables --check-only
+bash run02.sh tables --write
+```
+
+`reports/tables02.md` 对照各任务的时长、动作时序、夹爪、相机和按钮指令构成。缺文件、版本错误或历史参照不匹配时停止。
