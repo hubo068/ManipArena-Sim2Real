@@ -51,13 +51,17 @@ bash run02.sh report
 
 ## 复核和生成对照表
 
-在 `v02/` 运行以下命令。前两项只使用合成输入。最后两项需要全部文件已经核验，且完成 `compare`、`profile`、`verify`。只生成汇总表，不能代替核对实验结论。
+在 `v02/` 运行以下命令。前三项只使用合成输入。最后三项需要全部文件已经核验，且完成 `compare`、`profile`、`verify`。只生成汇总表，不能代替核对实验结论。
 
 ```bash
 python -B -m unittest discover -s tests -p 'test_download02.py'
 bash run02.sh tables --self-test
+bash run02.sh intervals --self-test
 bash run02.sh tables --check-only
 bash run02.sh tables --write
+bash run02.sh intervals --write
 ```
 
 `reports/tables02.md` 对照各任务的时长、动作时序、夹爪、相机和按钮指令构成。缺文件、版本错误或历史参照不匹配时停止。
+
+`reports/intervals02.md` 给出整轨重采样的时长和图像差值区间、编号分段与三路视频显示时间戳核查。新版视频逐个检查显示时间戳，解码图像统计每个任务仅用固定抽样的 24 条示范。

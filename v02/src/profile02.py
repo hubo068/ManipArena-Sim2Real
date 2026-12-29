@@ -159,6 +159,16 @@ def visual(rgb):
             float((cv2.Canny(y, 50, 150) > 0).mean()*100)]
 
 
+def pts_summary(ticks, time_base, t):
+    """Compare presentation order against the original clock, as in Sim V0.1."""
+    overlap = min(len(ticks), len(t))
+    check(overlap > 0, "no overlapping presentation timestamps")
+    ordered = np.sort(np.asarray(ticks, dtype=np.int64))
+    pts = ordered[:overlap].astype(float) * float(time_base)
+    duplicates = int(np.count_nonzero(ordered[1:] == ordered[:-1]))
+    return len(ticks), float(np.max(np.abs(pts - t[:overlap]))), duplicates
+
+
 def video(source, t, sample):
     import av
     # Open a binary handle so a file is never interpreted as a URL or playlist.
@@ -168,29 +178,31 @@ def video(source, t, sample):
         fps = float(stream.average_rate)
         check(stream.width > 0 and stream.height > 0 and fps > 0, "invalid camera stream")
         profile = f"{stream.width}x{stream.height}@{stream.average_rate}:{stream.codec_context.name}"
-        n = int(stream.frames)
-        if not n:
-            n = sum(pkt.pts is not None for pkt in f.demux(stream))
-            f.seek(0)
-        check(n > 0, "empty video")
-        if not sample:
-            return profile, n, None
-        targets = [t[round((len(t)-1)*r)]-t[0] for r in FRACTIONS]
-        start, values = None, []
-        for frame in f.decode(stream):
-            if frame.pts is None:
-                continue
-            if start is None:
-                start = frame.time
-            err = frame.time - start - targets[len(values)]
-            if err < -.5/fps:
-                continue
-            check(err <= .5/fps+1e-6, ("missing sampled frame", getattr(source, "name", "memory"), err))
-            values.append(visual(frame.to_ndarray(format="rgb24")))
+        targets = [t[round((len(t)-1)*r)]-t[0] for r in FRACTIONS] if sample else []
+        start, values, ticks = None, [], []
+        # Demux to EOF for every stream, including the tail after the last image.
+        # Decode only the selected videos, using the same relative targets as before.
+        for packet in f.demux(stream):
+            if packet.pts is not None:
+                ticks.append(packet.pts)
             if len(values) == len(targets):
-                break
+                continue
+            for frame in packet.decode():
+                if frame.pts is None:
+                    continue
+                if start is None:
+                    start = frame.time
+                err = frame.time - start - targets[len(values)]
+                if err < -.5/fps:
+                    continue
+                check(err <= .5/fps+1e-6, ("missing sampled frame", getattr(source, "name", "memory"), err))
+                values.append(visual(frame.to_ndarray(format="rgb24")))
+                if len(values) == len(targets):
+                    break
         check(len(values) == len(targets), "incomplete sampled video")
-        return profile, n, values
+        n, err, duplicates = pts_summary(ticks, stream.time_base, t)
+        return profile, n, values if sample else None, err, duplicates
+
 
 def reference(old, hz, key, current):
     """Select only the aggregate old simulation and real training reference."""
@@ -214,7 +226,9 @@ def summarize(name, meta, rng, old):
     info, tasks, eps = meta
     fps = info["fps"]
     sample = sorted(rng.choice(len(eps), 24, replace=False).tolist())
-    cameras = {c: dict(formats=Counter(), frames_minus_rows=Counter(), observations=[]) for c in CAMS}
+    cameras = {c: dict(formats=Counter(), frames_minus_rows=Counter(), observations=[],
+                       max_pts_error_s=0., duplicate_pts=0) for c in CAMS}
+    episode_task_ids = []
     counts, task_counts, sample_counts = Counter(), Counter(), Counter()
     jaws = {k: [Counter(), Counter()] for k in ("state", "action")}
     starts, ends, paths_m, state_jaws, action_jaws, steps, durations, dt = [], [], [], [], [], [], [], []
@@ -222,6 +236,7 @@ def summarize(name, meta, rng, old):
     for i in range(len(eps)):
         table = pq.read_table(base / table_path(i), use_threads=False)
         tid, t, s, a = check_table(table, i, eps[i], tasks)
+        episode_task_ids.append(tid)
         task_counts[tid] += 1
         if i in sample:
             sample_counts[tid] += 1
@@ -242,19 +257,24 @@ def summarize(name, meta, rng, old):
         steps.append(step)
         for cam, camstat in cameras.items():
             with (base / video_path(cam, i)).open("rb") as handle:
-                fmt, n, images = video(handle, t, i in sample)
+                fmt, n, images, err, duplicates = video(handle, t, i in sample)
             camstat["formats"][fmt] += 1
             camstat["frames_minus_rows"][n-len(t)] += 1
+            camstat["max_pts_error_s"] = max(camstat["max_pts_error_s"], err)
+            camstat["duplicate_pts"] += duplicates
             if images is not None:
                 camstat["observations"].append(images)
     for camstat in cameras.values():
         frames = np.asarray(camstat.pop("observations"))
         check(frames.shape == (24, len(FRACTIONS), 4), "sample incomplete")
         camstat["mean_by_progress"] = frames.mean(axis=0).tolist()
-        camstat["episode_weighted_mean"] = frames.mean(axis=1).mean(axis=0).tolist()
+        sample_means = frames.mean(axis=1)  # Same order as sorted sampled_episodes.
+        camstat["sample_means"] = sample_means.tolist()
+        camstat["episode_weighted_mean"] = sample_means.mean(axis=0).tolist()
     for label in ("past", "same", "next"):
         counts[label+"_ee_mae"] = counts.pop(label+"_ee_sum_abs")/(14*counts["total"])
     report = dict(n=len(eps), frames=info["total_frames"], fps=fps, task_counts=task_counts,
+                  durations_s=durations, episode_task_ids=episode_task_ids,
                   instructions={k: v["task"] for k, v in tasks.items()},
                   seconds=pct(durations), dt_s=pct(np.concatenate(dt)), max_clock_err_s=max_clock_err,
                   transitions=counts, next_state_max_abs_error=max_next_err, path_m=pct(paths_m),
@@ -280,7 +300,10 @@ def self_test():
     check(transitions(s, a)["next_exact_all"] == 19, "lag")
     check(jaw_direction(s, 0)["both_change_same_sign"] == 19, "same sign")
     check(jaw_direction(s, 1)["both_change_opposite_sign"] == 19, "opposite sign")
-    print("OK synthetic time lag and jaw direction")
+    n, err, dup = pts_summary([110, 10, 60, 110], .001, np.array([0., .05, .1]))
+    check(n == 4 and abs(err-.01) < 1e-9 and dup == 1, "reordered PTS with offset and duplicate tail")
+    check(pts_summary([50, 0], .001, np.array([0., .05, .1])) == (2, 0., 0), "short video")
+    print("OK synthetic time lag, jaw direction, PTS order, duplicates and tails")
     import av, cv2, pyarrow as pa, pyarrow.parquet as pq
     cv2.setNumThreads(1)
     table = pa.table({"episode_index": [0]*20, "task_index": [0]*20,
@@ -304,10 +327,13 @@ def self_test():
                 out.mux(packet)
         for packet in stream.encode():
             out.mux(packet)
-    movie.seek(0)
-    _, n, v = video(movie, t, True)
-    check(n == 20 and len(v) == 4 and abs(v[-1][0] - 204) < 6., "synthetic video")
-    print("OK in-memory Parquet, trajectory, video and sampled images")
+    content = movie.getvalue()
+    _, n, v, err, dup = video(BytesIO(content), t, True)
+    check(n == 20 and err < 1e-6 and dup == 0 and len(v) == 4 and abs(v[-1][0] - 204) < 6.,
+          "synthetic video")
+    _, n, v, err, dup = video(BytesIO(content), t[:-1], False)
+    check(n == 20 and err < 1e-6 and dup == 0 and v is None, "demux without decoding")
+    print("OK in-memory Parquet, trajectory, demux, presentation clock and sampled images")
 
 
 def main():
