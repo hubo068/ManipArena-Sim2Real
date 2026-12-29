@@ -1,0 +1,49 @@
+{
+  "partition_sha256": "e089ea6c80842ffd8672e6e8a9bbaa3aeb5c721b74e8a6dce6e8dc7c55509909",
+  "tasks": [
+    "blocks",
+    "fruit",
+    "buttons"
+  ],
+  "train_domain": "new",
+  "modes": [
+    "ee",
+    "aligned"
+  ],
+  "seeds": [
+    261230,
+    261231,
+    261232
+  ],
+  "hidden": 96,
+  "steps": 2400,
+  "batch": 256,
+  "lr": 0.001,
+  "weight_decay": 0.0001,
+  "log_every": 400,
+  "loss_beta": 1,
+  "xyz_floor_m": 0.001,
+  "rot_floor_rad": 0.002,
+  "jaw_floor": 0.05,
+  "bootstrap_seed": 261230,
+  "bootstrap_repeats": 2000,
+  "primary": "real_check t+10 XYZ, per-episode paired mean; relative vs raw, aligned vs ee, both vs velocity",
+  "evaluation": [
+    "new_check",
+    "real_check",
+    "real_fit"
+  ],
+  "horizons": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "jaw": [
+    "raw",
+    "relative",
+    "mask"
+  ],
+  "jaw_active": 0.25,
+  "record_hz": 20
+}
