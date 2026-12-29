@@ -7,7 +7,7 @@ mkdir -p cache data logs
 export XDG_CACHE_HOME="$PWD/cache" TMPDIR="$PWD/cache" HF_HOME="${HF_HOME:-$HOME/.cache/huggingface}"
 if [[ -n "${PYTHONOPTIMIZE:-}" ]]; then echo "Disable PYTHONOPTIMIZE for validation"; exit 2; fi
 case "$1" in
-manifest|metadata|numeric|aspect|strata|baseline|tables|intervals|overlap|download|compare|verify|report|profile) stage=$1; shift;;
+manifest|metadata|numeric|groups|aspect|strata|baseline|tables|intervals|overlap|download|compare|verify|report|profile) stage=$1; shift;;
 *) exit 2;;
 esac
 nice -n 15 python -B src/"${stage}02.py" "$@" 2>&1 | tee "logs/$stage.log"
