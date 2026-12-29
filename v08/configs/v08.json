@@ -1,0 +1,78 @@
+{
+  "source_config": "aa9eca9403a51ab81d32ebde8889eb54a561f5bcb466125c41e8d182e4d75d4e",
+  "scope": "97cb8aa170cd86358c82a1e45a1351f8e6c5fcdfda1d26108fc1e91ee0284cae",
+  "partition": "e089ea6c80842ffd8672e6e8a9bbaa3aeb5c721b74e8a6dce6e8dc7c55509909",
+  "seeds": [
+    261260,
+    261261,
+    261262,
+    261263,
+    261264,
+    261265,
+    261266
+  ],
+  "steps": 2400,
+  "batch": 256,
+  "source": "new_fit",
+  "subsets": [
+    "new_check",
+    "real_check",
+    "real_fit"
+  ],
+  "tasks": {
+    "blocks": "raw",
+    "fruit": "raw",
+    "buttons": "relative"
+  },
+  "common": [
+    "ee",
+    "dq"
+  ],
+  "horizons": [
+    1,
+    5,
+    10,
+    20
+  ],
+  "jaw_threshold": 0.25,
+  "bootstrap": 4000,
+  "bootstrap_seed": 261260,
+  "primary": "New seven paired seeds on real_check t+10 XYZ. Earlier three only for pooled sensitivity. Use new seeds for replay and gate. No model selection.",
+  "button_only": [
+    "mask_dq"
+  ],
+  "velocity": [
+    1,
+    0.5,
+    0,
+    0
+  ],
+  "source_hz": 20,
+  "tick_hz": 30,
+  "packet_frames": 5,
+  "stress_amplitude": 0.1,
+  "earlier": [
+    261250,
+    261251,
+    261252
+  ],
+  "profiles": [
+    "ideal",
+    "late",
+    "loss",
+    "mixed"
+  ],
+  "fade_steps": [
+    0,
+    2,
+    5
+  ],
+  "simulation_hz": 60,
+  "drop_every": 10,
+  "jitter_ticks": [
+    0,
+    1,
+    2
+  ],
+  "earlier_config": "4b14620d5b154c810e307ead23cecc43986140ca3481d8293d3b6f9e34a83c1d"
+}
