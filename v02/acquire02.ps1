@@ -17,7 +17,7 @@ if (!$UploadOnly) {
     if ($Dialog) {$loginArgs=@('--dialog')}
     elseif (!$UseExistingLogin) {$loginArgs=@('--prompt')}
     python -B -X utf8 src/download02.py @loginArgs
-    if ($LASTEXITCODE) {throw 'No transfer. Verify that the HF account has dataset read permission.'}
+    if ($LASTEXITCODE) {throw 'Transfer stopped. Inspect the status above for access, network, or integrity errors.'}
 }
 python -B -X utf8 src/download02.py --check
 if ($LASTEXITCODE) {throw 'Local dataset is incomplete.'}

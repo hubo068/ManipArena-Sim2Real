@@ -80,6 +80,39 @@ class DownloadTests(unittest.TestCase):
                     )
                     self.assertFalse(redirected.has_header("Authorization"))
 
+    def test_keep_auth_only_between_official_urls(self):
+        redirect = self.d.SafeRedirect().redirect_request
+        req = Request(self.d.host + META)
+        req.add_unredirected_header("Authorization", "Bearer " + self.d.token)
+        local = redirect(req, None, 307, "Next", {}, "https://huggingface.co/api/resolve-cache/item")
+        self.assertEqual(local.get_header("Authorization"), req.get_header("Authorization"))
+        other = redirect(local, None, 302, "Found", {}, "https://storage.example.org/file")
+        back = redirect(other, None, 302, "Found", {}, "https://huggingface.co/return")
+        self.assertFalse(other.has_header("Authorization") or back.has_header("Authorization"))
+
+    def test_storage_denial_retries_from_origin(self):
+        error = HTTPError("https://storage.example.org/file", 403, "expired", {}, BytesIO())
+        self.net.open.side_effect = [error, BytesIO(BODY)]
+        with patch.object(self.d.stop, "wait", return_value=False):
+            self.assertEqual(self.d.fetch(self.item), "verified_new")
+        self.assertEqual([c.args[0].full_url for c in self.net.open.call_args_list],
+                         [self.d.host + META] * 2)
+
+    def test_cooldown_shared_across_workers(self):
+        with patch.object(self.d.time, "monotonic", return_value=10):
+            self.d.throttle("35", 2)
+            self.d.throttle("2", 2)
+            self.assertEqual(self.d.resume_at, 45)
+        with patch.object(self.d.time, "monotonic", return_value=48):
+            self.assertTrue(self.d.ready())
+
+    def test_upload_rejects_unlisted_entries(self):
+        self.assertEqual(self.d.fetch(self.item), "verified_new")
+        self.d.check_transfer_tree([self.item])
+        (self.target.parent / "partial.part").write_bytes(b"interrupted")
+        with self.assertRaises(SystemExit):
+            self.d.check_transfer_tree([self.item])
+
     def test_reject_http_downgrade(self):
         request = Request("https://huggingface.co/start")
         with self.assertRaises(ValueError):

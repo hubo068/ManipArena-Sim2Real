@@ -62,6 +62,14 @@ bash run02.sh tables --write
 bash run02.sh intervals --write
 ```
 
+### 排除重新封装与编号变化的影响
+
+`bash run02.sh overlap --old-only` 仅核对旧版仿真轨迹内容。完成上述全量核验后用 `bash run02.sh overlap` 比较新旧版末端状态、全状态以及状态与动作的整轨摘要。脚本对输入表重新验证文件对象，按任务跨编号匹配，结果存入 `data/overlap02.json`。这项比较不检测近似重复。
+
+### 渲染报告
+
+实测报告正文同时链接 `tables02.md` 和 `intervals02.md` 后，`bash run02.sh report --check-only` 会重算附录、校验图表和链接。检查通过后运行 `bash run02.sh report` 生成 HTML。缺少结果时保留阶段报告，只展示文件量图。
+
 `reports/tables02.md` 对照各任务的时长、动作时序、夹爪、相机和按钮指令构成。缺文件、版本错误或历史参照不匹配时停止。
 
 `reports/intervals02.md` 给出整轨重采样的时长和图像差值区间、编号分段与三路视频显示时间戳核查。新版视频逐个检查显示时间戳，解码图像统计每个任务仅用固定抽样的 24 条示范。

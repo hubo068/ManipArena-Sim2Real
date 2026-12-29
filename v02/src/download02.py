@@ -3,6 +3,8 @@ from pathlib import Path
 from urllib.request import Request,build_opener,HTTPRedirectHandler
 from urllib.error import HTTPError,URLError
 from urllib.parse import urlparse
+from email.utils import parsedate_to_datetime
+from http.client import IncompleteRead
 from concurrent.futures import ThreadPoolExecutor
 from getpass import getpass
 from collections import Counter
@@ -16,13 +18,51 @@ assert rev==cfg['new']==index['sha'] and cfg['repo']=='ManipArena/maniparena-dat
 base=root/'raw'/rev
 host='https://huggingface.co/datasets/ManipArena/maniparena-dataset/resolve/'+rev+'/'
 stop=threading.Event()
+rate_lock=threading.Lock()
+resume_at=0.
+
+def official(url):
+    address=urlparse(url)
+    return address.scheme=='https' and address.netloc=='huggingface.co'
+
+def throttle(wait,delay):
+    global resume_at
+    try:
+        seconds=int(wait) if wait.isdigit() else parsedate_to_datetime(wait).timestamp()-time.time()
+    except (TypeError,ValueError,OverflowError):
+        seconds=0.
+    with rate_lock:
+        resume_at=max(resume_at,time.monotonic()+max(delay,min(600,seconds)))
+
+def ready():
+    while not stop.is_set():
+        with rate_lock:
+            delay=resume_at-time.monotonic()
+        if delay<=0:return True
+        stop.wait(delay)
+    return False
+
 class SafeRedirect(HTTPRedirectHandler):
     def redirect_request(self,req,fp,code,msg,headers,newurl):
         if urlparse(newurl).scheme!='https': raise ValueError('non-HTTPS redirect')
         result=super().redirect_request(req,fp,code,msg,headers,newurl)
-        if result is not None and urlparse(newurl).netloc!='huggingface.co':
+        if result is not None:
             result.remove_header('Authorization')
+            auth_value=req.get_header('Authorization')
+            if auth_value and official(req.full_url) and official(result.full_url):
+                result.add_unredirected_header('Authorization',auth_value)
         return result
+
+def check_transfer_tree(items):
+    """Do not include extra files, links, junctions or empty folders in a recursive upload."""
+    allowed={base/rel for rel,_,_ in items}
+    dirs={p for f in allowed for p in f.parents if base in p.parents}
+    def fail(error):raise error
+    for folder,children,files in os.walk(base/'sim',onerror=fail,followlinks=False):
+        for name in children+files:
+            p=Path(folder)/name
+            if p.is_symlink() or p.resolve()!=p or p not in (dirs if name in children else allowed):
+                raise SystemExit('Unexpected entry in transfer directory. Upload stopped.')
 def oid(data):
     return hashlib.sha1(b'blob '+str(len(data)).encode()+b'\x00'+data).hexdigest()
 def valid(data,n,expected):
@@ -76,6 +116,7 @@ def fetch(item):
     status='unavailable'
     tries=1 if args.probe else 7
     for attempt in range(tries):
+        if not ready():return 'skipped'
         delay=min(60,2**(1+attempt))
         try:
             req=Request(host+rel,headers={'User-Agent':'ManipArena-Research-02/1.0'})
@@ -96,13 +137,18 @@ def fetch(item):
         except HTTPError as e:
             status='HTTP_'+str(e.code)
             wait=e.headers.get('Retry-After','')
-            if wait.isdigit():delay=max(delay,min(600,int(wait)))
             e.close()
-            if e.code in [401,403]:
+            if e.code==429:
+                if not args.probe:throttle(wait,delay)
+            elif e.code in (401,403) and official(e.url):
                 if not args.probe:stop.set()
                 return status
-            if e.code not in [429,500,502,503,504]:return status
-        except (TimeoutError,URLError,ConnectionError) as e:
+            elif e.code in (401,403):
+                # Retry once via the original resolve URL; never send the token to storage.
+                status='storage_'+status
+                if attempt:return status
+            elif e.code not in [500,502,503,504]:return status
+        except (TimeoutError,URLError,ConnectionError,IncompleteRead) as e:
             status=type(getattr(e,'reason',e)).__name__
         except Exception as e:return type(e).__name__
         if attempt+1<tries and stop.wait(delay):return 'skipped'
@@ -149,5 +195,6 @@ def main():
     result['counts']=dict(counts)
     (root/'data'/(name+'.json')).write_text(json.dumps(result,indent=1))
     print(name,dict(counts),result['verified_bytes'],flush=True)
-    if result['results'] and not args.probe:raise SystemExit(2)
+    if result['results']:raise SystemExit(2)
+    if args.check:check_transfer_tree(items)
 if __name__=='__main__':main()
