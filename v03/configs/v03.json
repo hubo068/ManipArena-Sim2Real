@@ -1,0 +1,25 @@
+{
+  "seed": 261229,
+  "check_every": 5,
+  "cut": {
+    "blocks": 153,
+    "fruit": 150,
+    "buttons": 180
+  },
+  "counts": {
+    "real": [
+      361,
+      645,
+      538
+    ],
+    "new": [
+      501,
+      501,
+      660
+    ]
+  },
+  "usd_sha256": "74f3698c599df35ac38d8c853bcc1230aa5dfb7ca52381e8f7c2450454355e95",
+  "calibration_samples": 24,
+  "record_hz": 20,
+  "command_hz": 30
+}
