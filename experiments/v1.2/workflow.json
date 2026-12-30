@@ -1,0 +1,78 @@
+{
+  "run_id": "sim12_goals_01",
+  "budget": 117898,
+  "version": "v1.2",
+  "mode": "prospective",
+  "source": "c74818733b83c7e1fca98d2f2f1b3611e2a54547",
+  "goal": "等预算比较单帧、因果多帧和物体级视觉的跨域末端目标估计，验证匹配目标分布的纠偏头能否改善跟踪和恢复。",
+  "history": [
+    "reports/v1.0/V10.md",
+    "reports/v1.1/V11.md",
+    "reports/v1.1/V11_tables.md"
+  ],
+  "protocol": "experiments/v1.2/PROTOCOL.md",
+  "hypotheses": [
+    "multi",
+    "object",
+    "matching",
+    "linear",
+    "recovery"
+  ],
+  "baseline": "原 D 目标与 V1.0 控制记录、等预算单帧、D 训练纠偏和相同目标线性引导。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 simulation goal fit / 96 simulation controller fit / 331 sim check / 308 internal real check / nested 135 paired local loops / sealed val 45 and test 45",
+  "next": "分开检查两域目标偏差与受扰轨迹偏差，保留冻结 D 和线性引导。禁止根据本轮复核结果重选样本和种子。",
+  "rules": {
+    "multi": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "object": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "matching": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "linear": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}

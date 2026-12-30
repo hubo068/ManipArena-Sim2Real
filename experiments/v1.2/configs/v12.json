@@ -1,0 +1,71 @@
+{
+  "tasks": {
+    "blocks": [
+      402,
+      99,
+      72
+    ],
+    "fruit": [
+      401,
+      100,
+      129
+    ],
+    "buttons": [
+      528,
+      132,
+      107
+    ]
+  },
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "batch": 256,
+  "hidden": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "scale_m": 0.1,
+  "cap_m": 0.05,
+  "feature_width": 192,
+  "frame_offset": 2,
+  "train_episodes": 96,
+  "frames_per_episode": 64,
+  "bootstrap_seed": 261282,
+  "bootstrap": 4000,
+  "clock_hz": [
+    20,
+    30,
+    300
+  ],
+  "input10": "f173cced7ed5fa285b83941658300d31fce32920ce12475a33e31e50f9ad18b8",
+  "summary10": "fba3904c06afb8c3d9c7863dae5c5b69b469e96ca845622651bb24ab543280e3",
+  "goal_steps": 800,
+  "control_steps": 1200,
+  "closed": {
+    "blocks": 32,
+    "fruit": 56,
+    "buttons": 47
+  },
+  "sources": [
+    "single",
+    "multi",
+    "object"
+  ],
+  "controllers": [
+    "linear_goal",
+    "unmatched",
+    "matched"
+  ],
+  "history": [
+    -2,
+    -1,
+    0
+  ],
+  "input11": "327cac912cf9dc7102610ff29ff3c1bb9a106f7b59b00a4033841f516f44ba0c",
+  "receipt11": "427bce528b9877018b022633aa6c8f6813e80804e33e60f62069df91292621e5"
+}
