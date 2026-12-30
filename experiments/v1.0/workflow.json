@@ -1,0 +1,40 @@
+{
+  "run_id": "sim10_replay_01",
+  "budget": 0,
+  "version": "v1.0",
+  "mode": "replay",
+  "source": "e6e2ee2044cf1f33927e601fcd2b6b2658fb6649",
+  "goal": "在冻结实测分支上检验首包目标引导是否降低无扰动跟踪误差和受扰恢复残差。",
+  "history": [
+    "v09/reports/Sim_V0.9.md"
+  ],
+  "protocol": "experiments/v1.0/PROTOCOL.md",
+  "hypotheses": [
+    "tracking",
+    "recovery"
+  ],
+  "baseline": "同种子重训去目标头，额外核对单包和接续",
+  "criteria": "各任务 4000 次整轨和种子配对重采样的 95% 区间上界均小于零。两个假设分别判定。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "1331 simulated fit / 308 real_check / protected 45+45",
+  "original": {
+    "training_steps": 100800,
+    "heads": 42,
+    "rollouts": 38808,
+    "pilot": 18
+  },
+  "snapshot": "5e679e366a3bb3003b4ce2e6d867ae508f6fe822862ddfaa2b0633e966774395",
+  "upstream_python": "e01bdb3f1d8dfaa12775a7e63bde3a1ad9981ba8de90d0bc8494673b271cb76f",
+  "expected": {
+    "experiments/v1.0/data/scored.jsonl": "b65c65d4c680a7b8e84f5198102d01ec781fed5642e454efcb9dd5e4069b70c4",
+    "experiments/v1.0/data/summary.json": "fba3904c06afb8c3d9c7863dae5c5b69b469e96ca845622651bb24ab543280e3",
+    "reports/v1.0/V10_tables.md": "1933230f7bdc251923e00c46499951024d1f56dd1cdda3e4473394ddc2a8c246",
+    "reports/v1.0/V10.html": "5f3b1c60772274ea53d7fa24693160a804cd2f1153d38ca6346944845c0b1302"
+  },
+  "next": "冻结低层，独立估计视觉目标。保持去目标及线性基准，分别比较跟踪、受扰恢复和最差轨迹。"
+}

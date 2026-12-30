@@ -3,6 +3,10 @@ set -euo pipefail
 umask 077
 ulimit -c 0
 cd "$(dirname "$0")"
+if [[ "${1:-auto}" == auto ]]; then
+  if (($#)); then shift; fi
+  exec bash ../../run.sh sim v1.0 "$@"
+fi
 mkdir -p data cache weights logs ../../reports/v1.0
 export CUDA_VISIBLE_DEVICES="" OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
 export PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 PYTHONUNBUFFERED=1 PYTHONFAULTHANDLER=1

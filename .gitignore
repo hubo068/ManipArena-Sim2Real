@@ -35,3 +35,6 @@ __pycache__/
 .DS_Store
 reports/v1.0/*.html
 experiments/v1.0/weights/
+.sim-work/
+experiments/*/weights/
+reports/v*/*.html

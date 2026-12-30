@@ -4,6 +4,7 @@ Read-only. Never runs add, commit, push, or credential commands. Review the
 staged diff separately. An empty stage is a no-op in the default mode.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -13,6 +14,12 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "hubo068/ManipArena-Sim2Real"
 ALLOWED = re.compile(
+    r"(?:\.agents/skills/sim-experiment/SKILL\.md|tools/sim\.sh|"
+    r"experiments/shared/(?:README\.md|(?:test_)?(?:runner|acceptance|science10|faults|workflow)\.py)|"
+    r"experiments/v1\.0/(?:workflow\.json|flow\.py)|reports/v1\.0/V10_workflow\.md)|"
+    r"(?:experiments/v(?!1\.0/)[1-9]\d*\.\d+(?:\.\d+)?/(?:README\.md|PROTOCOL\.md|workflow\.json|"
+    r"flow\.py|run\d+\.sh|configs/v\d+\.json|(?:src|tests)/[a-zA-Z0-9_]+\d+\.py)|"
+    r"reports/v(?!1\.0/)[1-9]\d*\.\d+(?:\.\d+)?/V\d+(?:_[a-zA-Z0-9_]+)?\.md)|"
     r"(?:experiments/(?:README\.md|test_layout\.py)|reports/README\.md|"
     r"experiments/v1\.0/(?:(?:src|tests)/[a-zA-Z0-9_]+10\.py|run10\.sh|configs/v10\.json|README\.md|PROTOCOL\.md)|"
     r"reports/v1\.0/V10(?:_tables)?\.md)|"
@@ -54,6 +61,42 @@ def validate(path, mode, data):
     return text
 
 
+def verify_receipts(entries, view):
+    """Require a private, freshly exported A10 receipt for experiment changes."""
+    versions = set()
+    for name in entries:
+        m = re.match(r"(?:experiments|reports)/(v\d+\.\d+(?:\.\d+)?)/", name)
+        if m:
+            versions.add(m[1])
+        if name.startswith("experiments/shared/") or name in (
+                "tools/sim.py", "tools/sim.sh", "tools/evidence.py", "tools/publication.py"):
+            versions.add("v1.0")
+    for version in versions:
+        doc = json.loads((ROOT/".sim-work/receipts"/(version+".json")).read_bytes())
+        require(doc["status"] == "PASS" and doc["version"] == version and doc["valid"] > 0
+                and all(re.fullmatch("[a-f0-9]{64}", doc[k]) for k in
+                        ("gate", "study", "ops", "input", "scores", "protocol")), "Missing evidence")
+        base = "experiments/"+version+"/"
+        need = [base+name for name in ("workflow.json", "PROTOCOL.md", "flow.py")]
+        need.extend(("experiments/shared/runner.py", "experiments/shared/acceptance.py",
+                     "tools/sim.py", "tools/sim.sh"))
+        need.extend(k for k in entries if k.startswith(base) and k.endswith((".py", ".json")))
+        if version == "v1.0":
+            need.extend((base+"run10.sh", "experiments/shared/science10.py", "reports/v1.0/V10.md",
+                         "reports/v1.0/V10_tables.md"))
+            require(doc["valid"] == 38808 and doc["decisions"] ==
+                    {"tracking": False, "recovery": True}, "historical replay mismatch")
+        else:
+            need.extend(k for k in entries if k.startswith("reports/"+version+"/"))
+        require(doc["files"].get(base+"PROTOCOL.md") == doc["protocol"], "protocol")
+        for k in sorted(set(need)):
+            require(doc["files"].get(k) == hashlib.sha256(view(k)).hexdigest(),
+                    "Staged file has no matching validation receipt: "+k)
+        cfg = json.loads(view(base+"workflow.json"))
+        require(doc["run_id"] == cfg["run_id"] and set(doc["decisions"]) == set(cfg["hypotheses"]),
+                "different plan or decisions")
+
+
 def prepare():
     require(Path(value("rev-parse", "--show-toplevel")).resolve() == ROOT,
             "Use the independent public checkout")
@@ -79,6 +122,7 @@ def prepare():
         require(kind == "blob" and actual == name, "Unexpected staged entry")
         content = validate(path, mode, git("cat-file", "blob", sha))
         entries.append(dict(path=path, type="blob", mode=mode, content=content))
+    verify_receipts([e["path"] for e in entries], lambda k: git("show", tree+":"+k))
     return dict(repository_full_name=REPO, parent_sha=head, base_tree_sha=parent,
                 expected_tree=tree, tree_elements=entries)
 
