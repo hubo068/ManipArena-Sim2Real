@@ -1,0 +1,110 @@
+{
+  "run_id": "sim18_semantic_01_verify",
+  "budget": 0,
+  "version": "v1.8",
+  "mode": "replay",
+  "source": "42ea4d3906dcde8c1a64c94a623edf79906a8284",
+  "goal": "检验水果等面积语义干预、视觉收益排序与校准、线性引导上的自适应残差和运动学通道独立贡献。",
+  "history": [
+    "reports/v1.6/V16.md",
+    "reports/v1.7/V17.md",
+    "reports/v1.7/V17_tables.md"
+  ],
+  "protocol": "experiments/v1.8/PROTOCOL.md",
+  "hypotheses": [
+    "calibrated_d",
+    "calibrated_reject",
+    "tracking",
+    "recovery",
+    "recovery_kine",
+    "recovery_pose",
+    "recovery_joint",
+    "recovery_history"
+  ],
+  "baseline": "冻结原 D、V1.2 原图三头、V1.7 主动拒绝、线性引导和 V1.6 运动学增强头，逐字段复核 V1.7 零相位同源条件。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 vision fit / 36 rank fit / 12 calibration / 48 control fit / 331 sim check / 308 internal real check / nested 75 local pairs / 64 fruit annotations / sealed 45 val and 45 test",
+  "next": "用独立物体标注核验图像响应。分别判断排序、校准和末点收益，按相位与控制增益核查跟踪和恢复之间的取舍。未稳定领先前保留原 D 和线性引导。",
+  "rules": {
+    "calibrated_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "calibrated_reject": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_kine": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_pose": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_joint": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_history": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  },
+  "origin_run_id": "sim18_semantic_01",
+  "origin_budget": 117688
+}
