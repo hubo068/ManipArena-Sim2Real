@@ -1,0 +1,160 @@
+{
+  "run_id": "sim20_interface_01_verify",
+  "budget": 0,
+  "version": "v2.0",
+  "mode": "replay",
+  "source": "d9b2a7dd20a1eaf00bada922045474998cdcc6fa",
+  "goal": "以纯真机训练 A 为基线，按整轨检验仿真数据的替代作用。解耦物体级感知、目标预测和控制。",
+  "history": [
+    "reports/v1.8/V18.md",
+    "reports/v1.9/V19.md",
+    "reports/v1.9/V19_tables.md"
+  ],
+  "protocol": "experiments/v2.0/PROTOCOL.md",
+  "hypotheses": [
+    "B_A",
+    "C_A",
+    "D_A",
+    "E_A",
+    "F_A",
+    "tracking_B_A",
+    "tracking_C_A",
+    "tracking_D_A",
+    "tracking_E_A",
+    "tracking_F_A",
+    "recovery_F_A",
+    "A_state",
+    "A_grid"
+  ],
+  "baseline": "六组从头训练，A 纯真机，B 纯仿真，C 等量混合，D 真机占八成，E 仿真后真机，F 真机后仿真受扰恢复。主比较只用无学习线性控制。原 D 四控制器独立复核。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "36 sim and 36 real fit trajectories, 331 sim and 308 internal real check, same 44 paired local loops, 45 validation and 45 blind sealed",
+  "next": "按域和任务复核候选定位、目标误差、示范跟踪与扰动恢复。接口测试通过不代表完整网络已接入。",
+  "rules": {
+    "B_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "D_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "F_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking_B_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking_C_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking_D_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking_E_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking_F_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_F_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "A_state": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "A_grid": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  },
+  "origin_run_id": "sim20_interface_01",
+  "origin_budget": 117520
+}
