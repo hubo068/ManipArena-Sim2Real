@@ -1,0 +1,108 @@
+{
+  "run_id": "sim17_matched_01",
+  "budget": 117898,
+  "version": "v1.7",
+  "mode": "prospective",
+  "source": "00169e7b75d29e95b8c71a6371870d0aae48f00d",
+  "goal": "分离水果候选区域、背景、颜色与亮度依赖，检验主动拒绝及幅度匹配后运动学增强的独立收益，分解恒定滞后与持续变速。",
+  "history": [
+    "reports/v1.5/V15.md",
+    "reports/v1.6/V16.md",
+    "reports/v1.6/V16_tables.md"
+  ],
+  "protocol": "experiments/v1.7/PROTOCOL.md",
+  "hypotheses": [
+    "reject_d",
+    "reject_quarter",
+    "drift_matched",
+    "recovery_matched",
+    "drift_pair",
+    "recovery_pair",
+    "recovery",
+    "variable"
+  ],
+  "baseline": "冻结原 D、原图三头及置零、固定四分之一及 V1.6 有限步门控。控制保留线性引导、原配对头、复现运动学增强头。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 frozen vision fit / 48 direction fit / 48 control fit / 331 sim check / 308 internal real check / nested 135 local pairs / sealed 45 val and 45 test",
+  "next": "按两域干预和接受覆盖率复盘视觉收益，以相同位移配对核查姿态和关节贡献，按不同响应复核恢复残差与实际跟踪的取舍。保留原 D 和线性引导。",
+  "rules": {
+    "reject_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "reject_quarter": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "drift_matched": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_matched": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "drift_pair": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_pair": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "variable": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}

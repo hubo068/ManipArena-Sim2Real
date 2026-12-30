@@ -1,0 +1,127 @@
+{
+  "tasks": {
+    "blocks": [
+      402,
+      99,
+      72
+    ],
+    "fruit": [
+      401,
+      100,
+      129
+    ],
+    "buttons": [
+      528,
+      132,
+      107
+    ]
+  },
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "batch": 256,
+  "hidden": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "scale_m": 0.1,
+  "cap_m": 0.05,
+  "feature_width": 192,
+  "frame_offset": 2,
+  "train_episodes": 96,
+  "frames_per_episode": 64,
+  "bootstrap_seed": 261285,
+  "bootstrap": 4000,
+  "clock_hz": [
+    20,
+    30,
+    300
+  ],
+  "input10": "f173cced7ed5fa285b83941658300d31fce32920ce12475a33e31e50f9ad18b8",
+  "summary10": "fba3904c06afb8c3d9c7863dae5c5b69b469e96ca845622651bb24ab543280e3",
+  "control_steps": 2000,
+  "closed": {
+    "blocks": 32,
+    "fruit": 56,
+    "buttons": 47
+  },
+  "sources": [
+    "d",
+    "visual",
+    "blank",
+    "quarter",
+    "finite",
+    "reject",
+    "region",
+    "background",
+    "gray",
+    "light"
+  ],
+  "controllers": [
+    "linear_goal",
+    "pair",
+    "kine",
+    "matched"
+  ],
+  "history": [
+    -2,
+    -1,
+    0
+  ],
+  "input12": "e1b4acebdb39abe5bf051921390619f93ea04e3d2e6afb54a0b8762c10844eac",
+  "receipt12": "af5b77f5674240f67d39f7de7191640a83c3e583f4f5337739b81636c7b40401",
+  "state12": "77ec8fef8c586134dfebf270b7c5664aa41fcd130cdbb9c7df4d61dc609be871",
+  "cases": [
+    "clean",
+    "y20",
+    "wave",
+    "lag",
+    "lag_y20",
+    "lag_wave",
+    "slew",
+    "slew_y20",
+    "slew_wave"
+  ],
+  "pair_loss": 1,
+  "receipt13": "28df109696f70af0f11c1521e43539a9f8f437306d10808c75aa1c734e4d9dd2",
+  "state13": "3a78b4ed2e71ee2dbb1c6d5cee7143d81c4d7ee84db0bffa53167ef529401606",
+  "input13": "08eda8f75f29c344a1d7f9f8965644b7e8c6e85b14697b41a9aa2390b77206dc",
+  "direction_steps": 800,
+  "thresholds": [
+    0.4,
+    0.6
+  ],
+  "strength": 0.25,
+  "period_s": 0.8,
+  "receipt14": "dc9d3b181e31580303f4c8b35cd3ddb1b02725df3e3e22431caa48cc9a263774",
+  "state14": "2be2cb53067293c875a5e33f6e3d1ac6d59e4b495829747060de6e74414d7993",
+  "input14": "5580f4227a748a64f2b35a8d16c8217326fbee8ef29b1122c2aa7b9583633479",
+  "joint_sd_rad": 0.028,
+  "drive": [
+    0.65,
+    0.3,
+    15
+  ],
+  "receipt15": "acbe185968f7b85d5ad9a5f157feae4ab2d4d864d65e3256ca0ec6d9175daf61",
+  "state15": "6250ace9ffbd7fe42921d9d47a802f30a13f3dad31ea8f1c68b60c01095af732",
+  "input15": "3840439530c6a0cabd92a551f597e698f59538d8d0e0c4869dfc31d418ad51f2",
+  "receipt16": "cf38636de6523e663b59b775929705bafb7e22de77d35b6a8fff0242e6186b3d",
+  "state16": "5b62b6a1fec1c94b601ab0197817eefaa6367254fb94e8d518d8841c29bc8631",
+  "input16": "3840439530c6a0cabd92a551f597e698f59538d8d0e0c4869dfc31d418ad51f2",
+  "accept": 0.6,
+  "fill": 127,
+  "light": 0.7,
+  "pixels": {
+    "fruit_new_check": "1187941125a6ea5bc1ce8d7a4ef73097dec40829bc3b9b6514b1a007f93af42d",
+    "fruit_real_check": "94456bf160b324ed981318684195b957ebbe55e9b1612eb9492b07f6d153468f",
+    "blocks_new_check": "3cddae011c14371a7ff5d8195c2a20a509c2486286f34a90ad2710c358c7df48",
+    "blocks_real_check": "90a11c8c60a54b5515e139ece47b2fef38f552ade4e737f828707c2c0e88b6af",
+    "buttons_new_check": "9784926a0616d09647f6886c63f50619df6e4ca8e0711b5063fe5829e1f8e0c1",
+    "buttons_real_check": "b76e96ddd75f2c403db3627db887988342bf06c5f40077323f6853c114d7ba8c"
+  }
+}
