@@ -1,0 +1,8 @@
+# Sim Agent 报告索引
+
+| 版本 | 主报告 | 附表 | 代码 |
+|---|---|---|---|
+| Sim V1.0 | [目标条件引导与闭环轨迹纠偏](v1.0/V10.md) | [执行、配对与干预](v1.0/V10_tables.md) | [复现说明](../experiments/v1.0/README.md) |
+| Sim V0.9 | [双臂状态反馈与分层补样](../v09/reports/Sim_V0.9.md) | [统计明细](../v09/reports/tables09.md) | [复现说明](../v09/README.md) |
+
+[历史报告与项目首页](../README.md)

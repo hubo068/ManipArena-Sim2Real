@@ -33,3 +33,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 .DS_Store
+reports/v1.0/*.html
+experiments/v1.0/weights/

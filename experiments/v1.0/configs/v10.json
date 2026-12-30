@@ -1,0 +1,77 @@
+{
+  "run": "sim10_goal_01",
+  "prior": "46de1c6747e4c81a02d8ed36bcdd9825136ab954",
+  "frozen": {
+    "v09/configs/v09.json": "33d29fe16a6653e17706427b9f17957c375f98099d0f7a4e2a3d31d71f8174dc",
+    "v09/data/training.json": "c2246d67f31799eced7e24ad86486c5238930fb407cb4e79e32db780a4e2ce6b",
+    "v09/data/loop.json": "33020202067482a949b1627db2710a52fe8d222f248d8ff3467a96fa8f2c3538",
+    "v05/data/inputs.json": "4ac99fc5161de5d0d9ce18dbc0f3fb30d4bbbb40e1ff744c9bc59340f3f64dca",
+    "v09/src/feedback09.py": "bb256bda1b72907405e287c8849f567c9603152a099ed521d9531b04c5060348",
+    "v09/src/plant09.py": "3980b95a263b6009b2417f1754fb89814ea0a711b74b20e5dfe6f5a55d2a7b4d",
+    "v09/src/base09.py": "ab6a217969267a119360aea10dae29c1b955fdc0f5150b00a1256c92cd195f4a",
+    "v09/src/loop09.py": "acf6b7773a55d1767b3a240eb851f5e26e6857d9d0c6b02e809ababdd6f8d4dc"
+  },
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "tasks": {
+    "blocks": 72,
+    "fruit": 129,
+    "buttons": 107
+  },
+  "heads": [
+    "blind",
+    "guided"
+  ],
+  "fit": "new_fit",
+  "score": "real_check",
+  "steps": 2400,
+  "batch": 256,
+  "modes": [
+    "one",
+    "smooth",
+    "linear_goal",
+    "blind",
+    "guided",
+    "reflect"
+  ],
+  "cases": {
+    "clean": [
+      "one",
+      "smooth",
+      "linear_goal",
+      "blind",
+      "guided",
+      "reflect"
+    ],
+    "pulse": [
+      "one",
+      "smooth",
+      "linear_goal",
+      "blind",
+      "guided",
+      "reflect"
+    ],
+    "alternate": [
+      "smooth",
+      "blind",
+      "guided"
+    ],
+    "warm": [
+      "smooth",
+      "blind",
+      "guided"
+    ]
+  },
+  "other_seed": 261280,
+  "bootstrap": 4000,
+  "bootstrap_seed": 261281,
+  "primary": "Mean 30-tick executed XYZ error, larger arm in mm, guided minus separately trained blind head on clean; cross-resample whole trajectories and seeds. Upper 95% endpoint <0 in every task for reproducible benefit. Compare smooth, one and analytic controls separately.",
+  "recovery": "Pulse minus paired clean position norm over final 10 ticks; guided minus blind. Report absolute demo errors separately. No selection or early stopping."
+}

@@ -13,6 +13,9 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 REPO = "hubo068/ManipArena-Sim2Real"
 ALLOWED = re.compile(
+    r"(?:experiments/(?:README\.md|test_layout\.py)|reports/README\.md|"
+    r"experiments/v1\.0/(?:(?:src|tests)/[a-zA-Z0-9_]+10\.py|run10\.sh|configs/v10\.json|README\.md|PROTOCOL\.md)|"
+    r"reports/v1\.0/V10(?:_tables)?\.md)|"
     r"(?:v[0-9]+/)?(?:README\.md|AGENTS\.md|requirements\.txt|\.gitignore|"
     r"(?:run|acquire)[0-9]*\.(?:sh|ps1)|"
     r"(?:src|tests|tools)/[a-zA-Z0-9_-]+\.py|"
