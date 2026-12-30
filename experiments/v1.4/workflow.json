@@ -1,0 +1,88 @@
+{
+  "run_id": "sim14_gain_01",
+  "budget": 117898,
+  "version": "v1.4",
+  "mode": "prospective",
+  "source": "80f0303345d1ec2dfb67640c59d1ec68ba5772be",
+  "goal": "检验视觉修正收益预测的跨域表现，在固定原 D 时分离示范跟踪与配对恢复损失的贡献。",
+  "history": [
+    "reports/v1.2/V12.md",
+    "reports/v1.3/V13.md",
+    "reports/v1.3/V13_tables.md"
+  ],
+  "protocol": "experiments/v1.4/PROTOCOL.md",
+  "hypotheses": [
+    "gain_d",
+    "gain_fixed",
+    "gain_fused",
+    "tracking",
+    "recovery",
+    "loss"
+  ],
+  "baseline": "原 D、等权视觉修正、按仿真胜率固定缩放、V1.3 置信度融合、原 D 的线性引导和仅跟踪损失的残差网络。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 frozen vision fit / 48 gain fit / 48 control fit / 331 sim check / 308 internal real check / nested 135 local pairs / sealed 45 val and 45 test",
+  "next": "对照目标修正的预测收益和实际收益，把不同扰动下的恢复与无扰跟踪分开复核，保留原 D 及线性基线。",
+  "rules": {
+    "gain_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "gain_fixed": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "gain_fused": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "loss": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}

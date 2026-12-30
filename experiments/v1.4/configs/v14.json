@@ -1,0 +1,94 @@
+{
+  "tasks": {
+    "blocks": [
+      402,
+      99,
+      72
+    ],
+    "fruit": [
+      401,
+      100,
+      129
+    ],
+    "buttons": [
+      528,
+      132,
+      107
+    ]
+  },
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "batch": 256,
+  "hidden": 64,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "scale_m": 0.1,
+  "cap_m": 0.05,
+  "feature_width": 192,
+  "frame_offset": 2,
+  "train_episodes": 96,
+  "frames_per_episode": 64,
+  "bootstrap_seed": 261284,
+  "bootstrap": 4000,
+  "clock_hz": [
+    20,
+    30,
+    300
+  ],
+  "input10": "f173cced7ed5fa285b83941658300d31fce32920ce12475a33e31e50f9ad18b8",
+  "summary10": "fba3904c06afb8c3d9c7863dae5c5b69b469e96ca845622651bb24ab543280e3",
+  "control_steps": 2000,
+  "closed": {
+    "blocks": 32,
+    "fruit": 56,
+    "buttons": 47
+  },
+  "sources": [
+    "d",
+    "visual",
+    "fixed",
+    "fused",
+    "gain"
+  ],
+  "controllers": [
+    "linear_goal",
+    "track",
+    "recover"
+  ],
+  "history": [
+    -2,
+    -1,
+    0
+  ],
+  "input12": "e1b4acebdb39abe5bf051921390619f93ea04e3d2e6afb54a0b8762c10844eac",
+  "receipt12": "af5b77f5674240f67d39f7de7191640a83c3e583f4f5337739b81636c7b40401",
+  "state12": "77ec8fef8c586134dfebf270b7c5664aa41fcd130cdbb9c7df4d61dc609be871",
+  "cases": [
+    "clean",
+    "y20",
+    "yn20",
+    "y10",
+    "x20",
+    "xn20"
+  ],
+  "gain_steps": 800,
+  "grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "gain_scale_mm": 50,
+  "pair_loss": 1,
+  "receipt13": "28df109696f70af0f11c1521e43539a9f8f437306d10808c75aa1c734e4d9dd2",
+  "state13": "3a78b4ed2e71ee2dbb1c6d5cee7143d81c4d7ee84db0bffa53167ef529401606",
+  "input13": "08eda8f75f29c344a1d7f9f8965644b7e8c6e85b14697b41a9aa2390b77206dc"
+}
