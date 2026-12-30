@@ -1,0 +1,108 @@
+{
+  "run_id": "sim16_stable_01",
+  "budget": 117898,
+  "version": "v1.6",
+  "mode": "prospective",
+  "source": "e5dc51ef302c1b7c6cf89f02ff48a25416d46256",
+  "goal": "优先排查水果视觉跨域退化，检验图像增量、有限步方向监督及运动学一致的配对训练对持续变速下指令与位置恢复的影响。",
+  "history": [
+    "reports/v1.4/V14.md",
+    "reports/v1.5/V15.md",
+    "reports/v1.5/V15_tables.md"
+  ],
+  "protocol": "experiments/v1.6/PROTOCOL.md",
+  "hypotheses": [
+    "visual_blank",
+    "innovation_d",
+    "finite_d",
+    "finite_direction",
+    "tracking",
+    "drift_pair",
+    "recovery_pair",
+    "recovery"
+  ],
+  "baseline": "原 D、冻结视觉原图及置零、V1.5 方向门控、静速线性引导与配对头逐拍复现、同一变速工况下的线性引导和配对恢复头。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 frozen vision fit / 48 direction fit / 48 control fit / 331 sim check / 308 internal real check / nested 135 local pairs / sealed 45 val and 45 test",
+  "next": "根据分头图像干预和跨域差值决定后续视觉研究。分开判断末段指令、位置和示范误差，未稳定超过基线前保留原 D、线性引导和配对头。",
+  "rules": {
+    "visual_blank": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "innovation_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "finite_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "finite_direction": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "drift_pair": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_pair": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
