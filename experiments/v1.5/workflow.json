@@ -1,0 +1,108 @@
+{
+  "run_id": "sim15_direction_01",
+  "budget": 117898,
+  "version": "v1.5",
+  "mode": "prospective",
+  "source": "78b69b75be9a7c12c44ab73cd51a3e5970093814",
+  "goal": "优先检验 D 目标预测、B 视觉表征和 E 跨域差异，再检验方向判断与速度变化、连续扰动下的限幅感知训练。",
+  "history": [
+    "reports/v1.3/V13.md",
+    "reports/v1.4/V14.md",
+    "reports/v1.4/V14_tables.md"
+  ],
+  "protocol": "experiments/v1.5/PROTOCOL.md",
+  "hypotheses": [
+    "d_velocity",
+    "b_shuffle",
+    "domain",
+    "direction_d",
+    "direction_quarter",
+    "tracking",
+    "recovery",
+    "projection"
+  ],
+  "baseline": "原 D、静止和匀速外推，同图、图像错配及视觉置零，固定正向四分之一修正，线性引导与保留配对损失的控制头。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 frozen vision fit / 48 direction fit / 48 control fit / 331 sim check / 308 internal real check / nested 135 local pairs / sealed 45 val and 45 test",
+  "next": "按预测误差、图像干预及两域相对收益分别判断证据。保留 D 与线性基线，单独检验方向和投影限制。",
+  "rules": {
+    "d_velocity": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "b_shuffle": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "domain": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "direction_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "direction_quarter": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "projection": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
