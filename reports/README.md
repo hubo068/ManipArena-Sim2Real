@@ -4,6 +4,7 @@
 
 | 版本 | 主报告 | 附表 | 代码 |
 |---|---|---|---|
+| Sim V1.9 | [视觉决策价值与残差增益归因](v1.9/V19.md) | [逐种子与三周期对照](v1.9/V19_tables.md) | [复现与补充诊断](../experiments/v1.9/README.md) |
 | Sim V1.8 | [视觉语义解耦与自适应残差控制](v1.8/V18.md) | [逐种子统计与相位对照](v1.8/V18_tables.md) | [复现与补充诊断](../experiments/v1.8/README.md) |
 | Sim V1.7 | [视觉域不变性与运动学增强的独立贡献](v1.7/V17.md) | [逐种子对照与九种工况](v1.7/V17_tables.md) | [复现与补充诊断](../experiments/v1.7/README.md) |
 | Sim V1.6 | [视觉有效信息提取与闭环指令稳定性](v1.6/V16.md) | [跨域差值、分工况与配对区间](v1.6/V16_tables.md) | [复现与补充诊断](../experiments/v1.6/README.md) |

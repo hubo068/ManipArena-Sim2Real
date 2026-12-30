@@ -1,0 +1,107 @@
+{
+  "tasks": {
+    "blocks": [
+      402,
+      99,
+      72
+    ],
+    "fruit": [
+      401,
+      100,
+      129
+    ],
+    "buttons": [
+      528,
+      132,
+      107
+    ]
+  },
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "batch": 256,
+  "hidden": 32,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "cap_m": 0.05,
+  "bootstrap_seed": 261285,
+  "bootstrap": 4000,
+  "clock_hz": [
+    20,
+    30,
+    300
+  ],
+  "summary10": "fba3904c06afb8c3d9c7863dae5c5b69b469e96ca845622651bb24ab543280e3",
+  "history": [
+    -2,
+    -1,
+    0
+  ],
+  "receipt12": "af5b77f5674240f67d39f7de7191640a83c3e583f4f5337739b81636c7b40401",
+  "state12": "77ec8fef8c586134dfebf270b7c5664aa41fcd130cdbb9c7df4d61dc609be871",
+  "state16": "5b62b6a1fec1c94b601ab0197817eefaa6367254fb94e8d518d8841c29bc8631",
+  "state17": "6173ebf94b44952f04ea1efd03df5137254efd0dcaf57129646aee2747cd9789",
+  "input17": "3840439530c6a0cabd92a551f597e698f59538d8d0e0c4869dfc31d418ad51f2",
+  "receipt17": "5eb13ca48f481deb4a26b52af22d26fe3e050b710c49269018cdcf599de28aaa",
+  "state18": "ef7f0512db2eb1c900f947795718d8759f7cf9581f4f1f9201cf8dea43621284",
+  "input18": "f849c335152102a23222f9d99edbb1f021a7077d4e79082c09c70b0762061ffc",
+  "study18": "a90411baeba8565323816c546bec4b5bb6f7d68f27d9ea0eca51a9fa0ed060ef",
+  "receipt18": "1e332325fb70f3a8eb6c03baa6f48766be396cf810f90c3c5f8efd68688f26d1",
+  "closed": {
+    "blocks": 11,
+    "fruit": 18,
+    "buttons": 15
+  },
+  "sources": [
+    "d",
+    "visual",
+    "quarter",
+    "calibrated",
+    "state",
+    "signal",
+    "static",
+    "motion",
+    "full",
+    "sign"
+  ],
+  "periods": [
+    15,
+    10,
+    30
+  ],
+  "controllers": [
+    "linear_goal",
+    "kine",
+    "adaptive",
+    "fixed"
+  ],
+  "steps": 800,
+  "features": 36,
+  "mm_scale": 5,
+  "cases": [
+    "p15_0",
+    "p15_0_wave",
+    "p15_120",
+    "p15_120_wave",
+    "p15_240",
+    "p15_240_wave",
+    "p10_0",
+    "p10_0_wave",
+    "p10_120",
+    "p10_120_wave",
+    "p10_240",
+    "p10_240_wave",
+    "p30_0",
+    "p30_0_wave",
+    "p30_120",
+    "p30_120_wave",
+    "p30_240",
+    "p30_240_wave"
+  ]
+}

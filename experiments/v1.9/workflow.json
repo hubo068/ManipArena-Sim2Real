@@ -1,0 +1,120 @@
+{
+  "run_id": "sim19_value_01_verify",
+  "budget": 0,
+  "version": "v1.9",
+  "mode": "replay",
+  "source": "8507b5453586e6468862033e698398173f366456",
+  "goal": "检验逐帧定位和运动能否改善视觉修正的收益幅度预测与决策，分离固定缩放与自适应增益在不同变速周期下的贡献。",
+  "history": [
+    "reports/v1.7/V17.md",
+    "reports/v1.8/V18.md",
+    "reports/v1.8/V18_tables.md"
+  ],
+  "protocol": "experiments/v1.9/PROTOCOL.md",
+  "hypotheses": [
+    "full_d",
+    "full_calibrated",
+    "full_static",
+    "full_motion",
+    "full_sign",
+    "tracking_fixed",
+    "recovery_fixed",
+    "recovery",
+    "fixed_kine"
+  ],
+  "baseline": "沿用原 D、V1.8 校准决策、线性引导、运动学增强头及自适应残差头。按仿真训练配对样本的平均增益固定缩放，复核 15 拍周期下全部同源分支。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 visual / 48 decision / 48 control fit, 331 sim and 308 internal real check, nested 44 local closed pairs, sealed 45 val and 45 blind",
+  "next": "按任务、变速周期检查增益与恢复。分开报告视觉定位覆盖、收益幅度误差和实际决策价值。未稳定优于原 D 及线性引导前保留强基线。",
+  "rules": {
+    "full_d": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "full_calibrated": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "full_static": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "full_motion": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "full_sign": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking_fixed": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery_fixed": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "fixed_kine": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  },
+  "origin_run_id": "sim19_value_01",
+  "origin_budget": 117520
+}
