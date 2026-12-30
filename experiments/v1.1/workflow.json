@@ -1,0 +1,58 @@
+{
+  "run_id": "sim11_front_01",
+  "budget": 118136,
+  "version": "v1.1",
+  "mode": "prospective",
+  "source": "231e2cfa155426c0e2c8cc51f5e27ed79f0dd493",
+  "goal": "冻结底层控制，验证当前前视图对一秒末端目标的独立贡献，以及同一视觉条件目标下学习型纠偏相对线性引导的收益。",
+  "history": [
+    "v09/reports/Sim_V0.9.md",
+    "reports/v1.0/V10.md",
+    "reports/v1.0/V10_workflow.md"
+  ],
+  "protocol": "experiments/v1.1/PROTOCOL.md",
+  "hypotheses": [
+    "visual",
+    "tracking",
+    "recovery"
+  ],
+  "baseline": "同初始化同预算去图目标估计、冻结 V1.0 线性引导，V1.0 原始 D 目标作为工程参照。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "288 simulated fit / 331 simulated check / 308 internal real_check / sealed val 45 and test 45",
+  "next": "保留线性参照。先独立改善目标估计并检查训练和执行时的目标分布，再进行有接触的完整回合。",
+  "rules": {
+    "visual": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
