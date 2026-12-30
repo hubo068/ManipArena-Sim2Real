@@ -1,0 +1,88 @@
+{
+  "run_id": "sim13_trust_01",
+  "budget": 117898,
+  "version": "v1.3",
+  "mode": "prospective",
+  "source": "c715d8af8de57ca3accf2492b1cb3706ac6f3813",
+  "goal": "检验视觉目标可信度对融合目标、闭环自适应纠偏和扰动恢复的独立贡献。",
+  "history": [
+    "reports/v1.1/V11.md",
+    "reports/v1.2/V12.md",
+    "reports/v1.2/V12_tables.md"
+  ],
+  "protocol": "experiments/v1.3/PROTOCOL.md",
+  "hypotheses": [
+    "reliability",
+    "fusion",
+    "visual",
+    "tracking",
+    "recovery",
+    "adaptation"
+  ],
+  "baseline": "仿真拟合胜率常数、原 D 位置预测、等权视觉残差、线性引导与不提供概率的残差纠偏。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "192 frozen vision fit / 48 confidence fit / 48 control fit / 331 sim check / 308 internal real check / nested 135 local pairs / sealed 45 val and 45 test",
+  "next": "区分可信度校准、残差幅度与执行反馈的贡献，保留原 D 和线性引导，单独核查短片段与整局证据。",
+  "rules": {
+    "reliability": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "fusion": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "visual": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "tracking": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "recovery": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "adaptation": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}

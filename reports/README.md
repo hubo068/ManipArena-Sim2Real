@@ -4,6 +4,7 @@
 
 | 版本 | 主报告 | 附表 | 代码 |
 |---|---|---|---|
+| Sim V1.3 | [视觉目标可信度与自适应残差纠偏](v1.3/V13.md) | [校准、控制与配对区间](v1.3/V13_tables.md) | [复现说明](../experiments/v1.3/README.md) |
 | Sim V1.2 | [视觉目标的跨域稳定性与纠偏器目标分布匹配](v1.2/V12.md) | [逐种子对照与配对区间](v1.2/V12_tables.md) | [复现说明](../experiments/v1.2/README.md) |
 | Sim V1.1 | [视觉目标估计与闭环轨迹纠偏](v1.1/V11.md) | [训练与配对统计](v1.1/V11_tables.md) | [复现说明](../experiments/v1.1/README.md) |
 | Sim V1.0 | [目标条件引导与闭环轨迹纠偏](v1.0/V10.md) | [执行、配对与干预](v1.0/V10_tables.md) | [复现说明](../experiments/v1.0/README.md) |
