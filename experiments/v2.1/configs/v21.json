@@ -1,0 +1,132 @@
+{
+  "tasks": {
+    "blocks": [
+      402,
+      99,
+      72
+    ],
+    "fruit": [
+      401,
+      100,
+      129
+    ],
+    "buttons": [
+      528,
+      132,
+      107
+    ]
+  },
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "batch": 256,
+  "hidden": 32,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "cap_m": 0.05,
+  "bootstrap_seed": 261285,
+  "bootstrap": 4000,
+  "clock_hz": [
+    20,
+    30,
+    300
+  ],
+  "summary10": "fba3904c06afb8c3d9c7863dae5c5b69b469e96ca845622651bb24ab543280e3",
+  "history": [
+    -2,
+    -1,
+    0
+  ],
+  "receipt12": "af5b77f5674240f67d39f7de7191640a83c3e583f4f5337739b81636c7b40401",
+  "state12": "77ec8fef8c586134dfebf270b7c5664aa41fcd130cdbb9c7df4d61dc609be871",
+  "state16": "5b62b6a1fec1c94b601ab0197817eefaa6367254fb94e8d518d8841c29bc8631",
+  "state17": "6173ebf94b44952f04ea1efd03df5137254efd0dcaf57129646aee2747cd9789",
+  "input17": "3840439530c6a0cabd92a551f597e698f59538d8d0e0c4869dfc31d418ad51f2",
+  "receipt17": "5eb13ca48f481deb4a26b52af22d26fe3e050b710c49269018cdcf599de28aaa",
+  "state18": "ef7f0512db2eb1c900f947795718d8759f7cf9581f4f1f9201cf8dea43621284",
+  "input18": "f849c335152102a23222f9d99edbb1f021a7077d4e79082c09c70b0762061ffc",
+  "study18": "a90411baeba8565323816c546bec4b5bb6f7d68f27d9ea0eca51a9fa0ed060ef",
+  "receipt18": "1e332325fb70f3a8eb6c03baa6f48766be396cf810f90c3c5f8efd68688f26d1",
+  "closed": {
+    "blocks": 11,
+    "fruit": 18,
+    "buttons": 15
+  },
+  "sources": [
+    "R6",
+    "A6",
+    "C6",
+    "E6",
+    "R12",
+    "A12",
+    "C12",
+    "E12",
+    "R24",
+    "A24",
+    "C24",
+    "E24",
+    "R48",
+    "A48",
+    "C48",
+    "E48",
+    "oldA",
+    "oldB",
+    "oldC",
+    "oldE"
+  ],
+  "periods": [
+    15
+  ],
+  "controllers": [
+    "R6",
+    "A6",
+    "C6",
+    "E6",
+    "R12",
+    "A12",
+    "C12",
+    "E12",
+    "R24",
+    "A24",
+    "C24",
+    "E24",
+    "R48",
+    "A48",
+    "C48",
+    "E48",
+    "oldA",
+    "oldB",
+    "oldC",
+    "oldE"
+  ],
+  "steps": 400,
+  "features": 247,
+  "cases": [
+    "p15_0",
+    "p15_0_wave"
+  ],
+  "state19": "c00f375aa99c2f873542b673f58a3cb349e823369793c6cc6b1d2427c45b11e2",
+  "input19": "c86c52f4d1f1dd46991350a6f627b8b35f1fd01fda2f2b3e5630baa2a04966ef",
+  "study19": "9e29731f42b077b10699848718c528038b4e5a0884d31c92f6f37f9958ae3bd7",
+  "receipt19": "26d58e65943ed815f64a019bc259bb492ff6177dff0e5fe53b9155189ed85e17",
+  "shots": 48,
+  "target_limit_m": 0.4,
+  "scales": [
+    6,
+    12,
+    24,
+    48
+  ],
+  "checkpoint": 200,
+  "sim_shots": 12,
+  "state20": "99a3190b1373d180c638a28c896ce51895db374d018e5a0fc5b65bb5d2a5de56",
+  "study20": "78dab6e9ea07ec33a7888223a1a4f028c8bc398ef886d919e0fb7113fb65a2a7",
+  "input20": "c86c52f4d1f1dd46991350a6f627b8b35f1fd01fda2f2b3e5630baa2a04966ef",
+  "receipt20": "a0028c3b8d963358326457a73f7de5d537fb106c3088f2ecef7ce07026048ced"
+}

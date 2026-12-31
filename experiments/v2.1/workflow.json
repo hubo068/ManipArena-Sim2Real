@@ -1,0 +1,198 @@
+{
+  "run_id": "sim21_scale_01",
+  "budget": 110700,
+  "version": "v2.1",
+  "mode": "prospective",
+  "source": "8377b367cfa8cd89f8428062767dbdc5e560c98a",
+  "goal": "检验整轨数量对纯真机学习曲线、仿真替代与追加收益的影响，打通 H-JEPA 和 INTACT 的因果数据通路。",
+  "history": [
+    "reports/v1.9/V19.md",
+    "reports/v2.0/V20.md",
+    "reports/v2.0/V20_tables.md"
+  ],
+  "protocol": "experiments/v2.1/PROTOCOL.md",
+  "hypotheses": [
+    "C6_A6",
+    "E6_A6",
+    "C6_R6",
+    "E6_R6",
+    "C12_A12",
+    "E12_A12",
+    "C12_R12",
+    "E12_R12",
+    "C24_A24",
+    "E24_A24",
+    "C24_R24",
+    "E24_R24",
+    "C48_A48",
+    "E48_A48",
+    "C48_R48",
+    "E48_R48",
+    "A48_A6"
+  ],
+  "baseline": "同一初值的纯真机 400 步 A 及其中间 200 步 R。先仿真后真机 E 和混合 C 使用相同域内呈现序列。保留 V2.0 四组原始对照。",
+  "criteria": "按整轨和种子配对重抽 4000 次，每项假设三任务的 95% 区间上界均须小于零。分别判断，未做整体多重性校正。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "demonstration_mm",
+    "command_mm",
+    "recovery_mm"
+  ],
+  "population": "6/12/24/48 nested real fit per task, 12 sim fit, 331 sim and 308 internal real check, 44 paired closed origins, 45 validation and 45 blind sealed",
+  "next": "联合检查实测目标、闭环跟踪与恢复，分离样本来源和计算量效应。完整网络正式训练须另行冻结预算。",
+  "rules": {
+    "C6_A6": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E6_A6": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C6_R6": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E6_R6": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C12_A12": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E12_A12": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C12_R12": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E12_R12": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C24_A24": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E24_A24": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C24_R24": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E24_R24": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C48_A48": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E48_A48": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "C48_R48": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "E48_R48": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "A48_A6": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
