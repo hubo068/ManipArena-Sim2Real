@@ -1,0 +1,81 @@
+{
+  "run_id": "sim23_ablate_01",
+  "budget": 16800,
+  "version": "v2.3",
+  "mode": "prospective",
+  "source": "1a080f92ae58c88da51d7d69462c01ddf22a75cf",
+  "history": [
+    "reports/v2.1.1/V211.md",
+    "reports/v2.2/V22.md"
+  ],
+  "goal": "检验水果目标跨域退化与腕视、显式关系监督、示范历史的联系，分离指令与观测并核查候选可靠性。",
+  "protocol": "experiments/v2.3/PROTOCOL.md",
+  "hypotheses": [
+    "fruit_wrist",
+    "A_wrist",
+    "fruit_relation",
+    "A_relation",
+    "fruit_history",
+    "A_history"
+  ],
+  "baseline": "同初值、同真机窗口顺序，A 为 400 步纯真机，R 为第 200 步，E 为 200 步仿真后 200 步真机。",
+  "criteria": "三项水果假设要求移除后的目标 E−R 减完整 E−R 的配对 95% 上界小于零。三项 A 组依赖假设要求移除后相对完整的一秒误差增加且三个任务区间下界均大于零。未校正多重比较。",
+  "level": "offline",
+  "metrics": [
+    "goal_mm",
+    "packet_mm",
+    "pair_px"
+  ],
+  "population": "V2.2 144 trajectories, 16 windows per trajectory, first 3 paired seeds for fruit and first 2 for blocks and buttons, 4 variants x R/A/E",
+  "next": "先在独立语义标注和真实实发日志上验收目标及历史，再决定联合训练。",
+  "rules": {
+    "fruit_wrist": {
+      "groups": [
+        "fruit"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "A_wrist": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "gt",
+      "threshold": 0
+    },
+    "fruit_relation": {
+      "groups": [
+        "fruit"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "A_relation": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "gt",
+      "threshold": 0
+    },
+    "fruit_history": {
+      "groups": [
+        "fruit"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "A_history": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "gt",
+      "threshold": 0
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "state": "bcd1a7f74d6cb0009cc412579c0e9de93cfc24e50c7199376f2a5d742b63567e",
+  "receipt": "a11d90a8a17784054f579d3b96e162947d1f5bddbedcaf2c43d8fc6c18386aff",
+  "anchors": "a4c31a1373162350886da910130d9d9362eb74c3b65fe44eac2f6015b0ab5ada",
+  "seeds": {
+    "fruit": [
+      261270,
+      261271,
+      261272
+    ],
+    "blocks": [
+      261270,
+      261271
+    ],
+    "buttons": [
+      261270,
+      261271
+    ]
+  },
+  "budget": 16800,
+  "batch": 256,
+  "steps": 400,
+  "pretrain": 200,
+  "variants": [
+    "full",
+    "wrist",
+    "relation",
+    "history"
+  ],
+  "bootstrap": 4000,
+  "bootstrap_seed": 261385
+}
