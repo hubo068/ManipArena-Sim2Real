@@ -1,0 +1,43 @@
+{
+  "tasks": [
+    "blocks",
+    "fruit",
+    "buttons"
+  ],
+  "seeds": [
+    261270,
+    261271,
+    261272,
+    261273,
+    261274,
+    261275,
+    261276
+  ],
+  "steps": 400,
+  "pretrain": 200,
+  "batch": 256,
+  "lr": 0.001,
+  "wd": 0.0001,
+  "bootstrap": 4000,
+  "bootstrap_seed": 261285,
+  "horizons20": [
+    2,
+    10,
+    20
+  ],
+  "horizons30": [
+    3,
+    15,
+    30
+  ],
+  "views": [
+    "faceImg",
+    "leftImg",
+    "rightImg"
+  ],
+  "fit": 12,
+  "check": 24,
+  "windows": 16,
+  "previous": "a1f56a4de27eac0e69025d9373ec4517d7b504a67ac573959e0f273d2df26ee1",
+  "receipt21": "4e0f8c7601a22fe52454c7f17118c23587bfcee24f9f10d3c31aa3eafe6be542"
+}

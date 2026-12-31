@@ -8,6 +8,7 @@
 | Sim V2.0 | [仿真数据的实际贡献](v2.0/V20.md) | [六组训练与配对差](v2.0/V20_tables.md) | [接口、复验与补充诊断](../experiments/v2.0/README.md) |
 | Sim V2.1 | [真机学习曲线与仿真增益](v2.1/V21.md) | [配对差、训练和闭环明细](v2.1/V21_tables.md) | [接口与复验](../experiments/v2.1/README.md) |
 | Sim V2.1.1 | [统一接口复验](v2.1.1/V211.md) | [字段与复用清单](../experiments/v2.1.1/README.md) | [最小适配](../experiments/v2.1.1/src/ports211.py) |
+| Sim V2.2 | [联合训练前监督链与仿真收益](v2.2/V22.md) | [多时距、配对及逐种子明细](v2.2/V22_tables.md) | [接口与诊断](../experiments/v2.2/README.md) |
 | Sim V1.8 | [视觉语义解耦与自适应残差控制](v1.8/V18.md) | [逐种子统计与相位对照](v1.8/V18_tables.md) | [复现与补充诊断](../experiments/v1.8/README.md) |
 | Sim V1.7 | [视觉域不变性与运动学增强的独立贡献](v1.7/V17.md) | [逐种子对照与九种工况](v1.7/V17_tables.md) | [复现与补充诊断](../experiments/v1.7/README.md) |
 | Sim V1.6 | [视觉有效信息提取与闭环指令稳定性](v1.6/V16.md) | [跨域差值、分工况与配对区间](v1.6/V16_tables.md) | [复现与补充诊断](../experiments/v1.6/README.md) |

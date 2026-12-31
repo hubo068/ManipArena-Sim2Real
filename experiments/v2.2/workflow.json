@@ -1,0 +1,69 @@
+{
+  "run_id": "sim22_supervision_01",
+  "budget": 16800,
+  "version": "v2.2",
+  "mode": "prospective",
+  "source": "fb4099ae79d1a523026c960f24a3dc086f2053c2",
+  "history": [
+    "reports/v2.1/V21.md",
+    "reports/v2.1.1/V211.md"
+  ],
+  "goal": "检验三视角、物体候选跟踪与关系、双臂多时距和动作历史监督链，在两种资源约束下配对评估仿真预训练。",
+  "protocol": "experiments/v2.2/PROTOCOL.md",
+  "hypotheses": [
+    "goal_E_A",
+    "goal_E_R",
+    "packet_E_A",
+    "packet_E_R"
+  ],
+  "baseline": "同初值、同真机窗口顺序，A 为 400 步纯真机，R 为第 200 步，E 为 200 步仿真后 200 步真机。",
+  "criteria": "四项各自判断。按种子与整轨配对重抽 4000 次，三任务各自 95% 区间上界均小于零才支持。未校正多重性。",
+  "level": "offline",
+  "metrics": [
+    "goal_mm",
+    "packet_mm",
+    "angle_rad",
+    "closure",
+    "pair_displacement"
+  ],
+  "population": "3 tasks x (12 real fit + 12 sim fit + 24 real internal check), 16 windows per episode, 7 seeds; separate train00 audit",
+  "next": "继续隔离原验证和盲测，补齐三维实例、双臂目标区和真机实发链，再冻结完整联合训练与闭环消融。",
+  "rules": {
+    "goal_E_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_E_R": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_E_A": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_E_R": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
