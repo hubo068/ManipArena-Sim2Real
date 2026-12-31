@@ -1,0 +1,55 @@
+{
+  "run_id": "sim211_contract_01",
+  "budget": 0,
+  "version": "v2.1.1",
+  "mode": "replay",
+  "source": "b9c0941675e4d856cf84e1ba5f577d330e7068fc",
+  "history": [
+    "reports/v2.0/V20.md",
+    "reports/v2.1/V21.md"
+  ],
+  "goal": "核对五类接口的单位、语义、因果性、实发反馈和每个未来子目标到首包的梯度路径。",
+  "protocol": "experiments/v2.1.1/PROTOCOL.md",
+  "hypotheses": [
+    "reversible",
+    "causal",
+    "conditioned"
+  ],
+  "baseline": "主项目原始转换函数和主项目仿真训练记录，另核对 Sim V2.1 训练窗口。",
+  "criteria": "全部样本配对往返绝对偏差低于 0.00001，未来变化小于 1e-12，四时距干预和梯度最小量均大于 1e-10。",
+  "level": "offline",
+  "metrics": [
+    "roundtrip_error",
+    "future_difference",
+    "action_sensitivity",
+    "gradient_norm"
+  ],
+  "population": "train00 10 个仿真片段与三任务两域各两段 Sim 拟合缓存。",
+  "next": "补齐外参与实发链，冻结时距及统计后再验证随机初始化 A 与仿真预训练 E，当前零更新。",
+  "rules": {
+    "reversible": {
+      "groups": [
+        "main",
+        "paired"
+      ],
+      "direction": "lt",
+      "threshold": 0.00001
+    },
+    "causal": {
+      "groups": [
+        "main",
+        "paired"
+      ],
+      "direction": "lt",
+      "threshold": 1e-12
+    },
+    "conditioned": {
+      "groups": [
+        "effect",
+        "gradient"
+      ],
+      "direction": "gt",
+      "threshold": 1e-10
+    }
+  }
+}

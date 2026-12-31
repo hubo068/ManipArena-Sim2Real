@@ -1,0 +1,36 @@
+{
+  "main_cache": "2cb2bb7585814511abfebc4a20e53b58ea98dfcf9e2855b052ed97fde06c4a10",
+  "bridge": "2e95b9477cf76c1e4099940bff8a0cf4753aaaf61aaad58d650f9614fcd41a31",
+  "sources": {
+    "sensor65": "6fe05ac256c2eeff82dee128197bc1ec01178d7b138f8c1ad0c6007576c1301b",
+    "calibrate65": "d7dfba50775b527ea4959786183351a84245ac444d225b5f47b5b548e2c9dc0d",
+    "adapter66": "de047e4e0cac9786a18bed0ac6ce349c5c9790686bb3bd32953e1811acdcaf61",
+    "closed65": "54d13452ae30a76088849dc5e5831cbb7a2f2529aab862c56eed7ddf7b45553c",
+    "robot92": "b5a473ededa757aaf4ddde9071550af5c85086e0e353f3e73ad7e02bd8d556f6",
+    "robotdata91": "03583dd8d9064b6c78eb4bbe5425289ada5e19151dbf115b5f33ac54dff9fddd",
+    "actor97": "7d435b1b0b23b98f3efc043205ac9c9c46f89c53327619361cfa21bad866b638",
+    "live98": "6a1f94caf5b8ec0073f89c02b3579df8506331847ef8694f6a68777319e554bf",
+    "pick51": "580a4ca563f67efb61525dd890df2c5f0cb9bd36ddaa78504ff7b2c0c1447cf2",
+    "assess67": "4ce214a451cf90dd32c18809490c397df592c40da8c03cab8e905e832cdf70ac",
+    "extract65": "1be183611ab064c86ea1bc83a8d7426458640918c5fb08e62d097fc9d04cf54b",
+    "design65": "189381109e1dde7b58dfef2fa7be7d417cbfe931f4ef4edc77fee72c3106af99",
+    "interface57": "8f84c8351a37d2bb50fed9642e3786817e64c8237917a2a655b0824491b55b27",
+    "triplet62": "6cf6d326c58b447dfc5bf3e485b60d29b69c0007d130161d626ec6080385f5f8",
+    "bench57": "58f7bf35ae4346a449eb072b123eb1f281efc7790a525bfbf08b654936910ea9",
+    "windows62": "b98a3dd5d615ba28f30c2d86caa737ab95fc0215e6924853209d23ba066ef276"
+  },
+  "contract": "sim211/v1",
+  "hz": [
+    20,
+    30
+  ],
+  "tasks": [
+    "blocks",
+    "fruit",
+    "buttons"
+  ],
+  "seed": 261270,
+  "windows": 12,
+  "main_layouts": 10,
+  "training_steps": 0
+}
