@@ -11,6 +11,7 @@
 | Sim V2.2 | [联合训练前监督链与仿真收益](v2.2/V22.md) | [多时距、配对及逐种子明细](v2.2/V22_tables.md) | [接口与诊断](../experiments/v2.2/README.md) |
 | Sim V2.3 | [水果跨域退化与单因素重训](v2.3/V23.md) | [分时距可靠性与逐种子配对](v2.3/V23_tables.md) | [来源复核与补充诊断](../experiments/v2.3/README.md) |
 | Sim V2.4 | [多视角与语义关系](v2.4/V24.md) | [门控、梯度及配对统计](v2.4/V24_tables.md) | [复核与补充分析](../experiments/v2.4/README.md) |
+| Sim V2.5 | [动态手物关系与梯度协调](v2.5/V25.md) | [运动、冲突与配对区间](v2.5/V25_tables.md) | [核查与复现](../experiments/v2.5/README.md) |
 | Sim V1.8 | [视觉语义解耦与自适应残差控制](v1.8/V18.md) | [逐种子统计与相位对照](v1.8/V18_tables.md) | [复现与补充诊断](../experiments/v1.8/README.md) |
 | Sim V1.7 | [视觉域不变性与运动学增强的独立贡献](v1.7/V17.md) | [逐种子对照与九种工况](v1.7/V17_tables.md) | [复现与补充诊断](../experiments/v1.7/README.md) |
 | Sim V1.6 | [视觉有效信息提取与闭环指令稳定性](v1.6/V16.md) | [跨域差值、分工况与配对区间](v1.6/V16_tables.md) | [复现与补充诊断](../experiments/v1.6/README.md) |

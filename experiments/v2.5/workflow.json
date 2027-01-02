@@ -1,0 +1,129 @@
+{
+  "run_id": "sim25_motion_01",
+  "budget": 16800,
+  "version": "v2.5",
+  "mode": "prospective",
+  "source": "1a01b1aa6b32430e2c0bf237f0eca0c6bf7d96df",
+  "history": [
+    "reports/v2.3/V23.md",
+    "reports/v2.4/V24.md"
+  ],
+  "goal": "检验相对运动分类与条件位移回归，以及保护五拍动作方向的多时距梯度投影。优先核查水果接触、遮挡和目标区。",
+  "protocol": "experiments/v2.5/PROTOCOL.md",
+  "hypotheses": [
+    "goal_motion-full",
+    "packet_motion-full",
+    "goal_coord-full",
+    "packet_coord-full",
+    "goal_joint-motion",
+    "packet_joint-motion",
+    "goal_joint-coord",
+    "packet_joint-coord",
+    "goal_joint-full",
+    "packet_joint-full"
+  ],
+  "baseline": "同初值、同真机窗口顺序，A 为 400 步纯真机，R 为第 200 步，E 为 200 步仿真后 200 步真机。",
+  "criteria": "每项在 E 组按整轨和种子配对，三任务 95% 区间上界均低于零才支持。未校正多重比较。",
+  "level": "offline",
+  "metrics": [
+    "goal_mm",
+    "packet_mm",
+    "relative_px",
+    "motion_brier",
+    "conflicts"
+  ],
+  "population": "144 training-split trajectories from V2.2, 16 anchors each, 3 paired seeds for fruit, 2 each for blocks/buttons, six branches x R/A/E.",
+  "next": "优先复核新场景的动态手物关系和小位移误差。保持独立对照与动作权限，完整联合训练需另立项。",
+  "rules": {
+    "goal_motion-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_motion-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_coord-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_coord-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_joint-motion": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_joint-motion": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_joint-coord": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_joint-coord": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_joint-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_joint-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "state": "387e7e9273d1a1331188dad1a621379d018fe45df8fdd82bc9f6275b5d078418",
+  "receipt": "7eae26bacd63d5b997d84388d0adaf1a55bb76ab4210a3b7ca116973daba7167",
+  "seeds": {
+    "fruit": [
+      261270,
+      261271,
+      261272
+    ],
+    "blocks": [
+      261270,
+      261271
+    ],
+    "buttons": [
+      261270,
+      261271
+    ]
+  },
+  "views": [
+    "full",
+    "face",
+    "dual",
+    "motion",
+    "coord",
+    "joint"
+  ],
+  "window": 7,
+  "agreement_px": 16,
+  "motion_px": 8,
+  "bootstrap_seed": 261585,
+  "draws": 4000,
+  "labels": [
+    "fdfe08eac6fb96de21d9d041c9ce684dcc7c6ccc136aa4230ed87b376ba2c949",
+    "e1bd98ea42454ff38ee7c82d5a49c376365e1c195eb812fa1a8ce3446f6a5696"
+  ],
+  "horizons": [
+    1,
+    5,
+    10
+  ],
+  "dense": [
+    "cd8e58e9b286f3355afdf33b0c1583c0aa122a8f4372f1fd74dfd45ceae657e6",
+    "666b1129efe8e24f3370323ae352d5f6b083b25fd8569afccae9bd7de0bb3f61"
+  ],
+  "panels": "b36560da50af3a245a6c299bc6a0b17dc38745437168b4ff3ef70819e1977e27"
+}
