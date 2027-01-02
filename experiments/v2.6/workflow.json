@@ -1,0 +1,129 @@
+{
+  "run_id": "sim26_transfer_01",
+  "budget": 16800,
+  "version": "v2.6",
+  "mode": "prospective",
+  "source": "a354fedab1f126c8e7ee97810412855dc00a1b4e",
+  "history": [
+    "reports/v2.4/V24.md",
+    "reports/v2.5/V25.md"
+  ],
+  "goal": "独立检验运动分类、条件位移与 INTACT 首包，分离静止拒绝和概率校准，量化多时距目标对五拍动作的作用。",
+  "protocol": "experiments/v2.6/PROTOCOL.md",
+  "hypotheses": [
+    "goal_cls-full",
+    "packet_cls-full",
+    "goal_reg-full",
+    "packet_reg-full",
+    "goal_motion-cls",
+    "packet_motion-cls",
+    "goal_motion-reg",
+    "packet_motion-reg",
+    "goal_actor-motion",
+    "packet_actor-motion"
+  ],
+  "baseline": "同初值、同真机窗口顺序，A 为 400 步纯真机，R 为第 200 步，E 为 200 步仿真后 200 步真机。",
+  "criteria": "每项在 E 组按整轨和种子配对，三任务 95% 区间上界均低于零才支持。未校正多重比较。",
+  "level": "offline",
+  "metrics": [
+    "goal_mm",
+    "packet_mm",
+    "relative_px",
+    "motion_brier",
+    "path_mm"
+  ],
+  "population": "Per task 12 real and 12 sim fit, first 8 internal trajectories reserved to calibrate, remaining 16 scored. 16 windows per trajectory, 7 variants x R/A/E.",
+  "next": "复核跨场景短程目标传递、静止先验和 INTACT 动作预算，再决定联合训练。",
+  "rules": {
+    "goal_cls-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_cls-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_reg-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_reg-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_motion-cls": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_motion-cls": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_motion-reg": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_motion-reg": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_actor-motion": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_actor-motion": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
