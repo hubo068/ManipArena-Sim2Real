@@ -1,0 +1,90 @@
+{
+  "run_id": "sim24_views_01_verify",
+  "budget": 0,
+  "version": "v2.4",
+  "mode": "replay",
+  "source": "651bfba46703e2151d465a0f9620802bf56a23f1",
+  "history": [
+    "reports/v2.2/V22.md",
+    "reports/v2.3/V23.md"
+  ],
+  "goal": "区分前视、双腕、三视角和学习型门控，检验稀疏语义关系监督的边际价值，分开核查梯度冲突与实发反馈缺失。",
+  "protocol": "experiments/v2.4/PROTOCOL.md",
+  "hypotheses": [
+    "goal_gate-full",
+    "packet_gate-full",
+    "goal_gate-face",
+    "packet_gate-face",
+    "goal_semantic-gate",
+    "packet_semantic-gate"
+  ],
+  "baseline": "同初值、同真机窗口顺序，A 为 400 步纯真机，R 为第 200 步，E 为 200 步仿真后 200 步真机。",
+  "criteria": "每项在 E 组按整轨和种子配对，三任务 95% 区间上界均低于零才支持。未校正多重比较。",
+  "level": "offline",
+  "metrics": [
+    "goal_mm",
+    "packet_mm",
+    "semantic_px",
+    "gradient_cosine"
+  ],
+  "population": "V2.2 144 train-split trajectories, 16 windows each, 3 paired seeds for fruit, 2 for blocks and buttons. Five views/heads x R/A/E.",
+  "next": "扩大身份标注并以独立场景和更多种子复核，先核查时钟、监督和动作权限，再决定完整联合训练预算。",
+  "rules": {
+    "goal_gate-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_gate-full": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_gate-face": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_gate-face": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "goal_semantic-gate": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_semantic-gate": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  },
+  "origin_run_id": "sim24_views_01",
+  "origin_budget": 16800
+}
