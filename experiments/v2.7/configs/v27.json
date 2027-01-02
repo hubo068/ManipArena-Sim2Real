@@ -1,0 +1,57 @@
+{
+  "state": "72554e24c65e751412e12c37c3d37d93895bc28462aacaead3188fbee249a703",
+  "receipt": "ae042a332e0b46a11b5dc0e8f706b0246a137e9a1b6d6bced3cff1c101d0e8af",
+  "training": 16800,
+  "rollouts": 64,
+  "paired": {
+    "blocks": [
+      261270
+    ],
+    "fruit": [
+      261270,
+      261271
+    ],
+    "buttons": [
+      261270
+    ]
+  },
+  "additional": [
+    "fruit",
+    261272,
+    "aligned"
+  ],
+  "variants": [
+    "aligned",
+    "matched",
+    "nohist",
+    "nogoal",
+    "nostate"
+  ],
+  "bootstrap_seed": 261685,
+  "draws": 4000,
+  "calibration": 8,
+  "evaluation": 16,
+  "goal_steps": [
+    2,
+    5,
+    20
+  ],
+  "aux_steps": [
+    2,
+    10,
+    20
+  ],
+  "packets": 4,
+  "plant": {
+    "task": "fruit",
+    "seed": 261270,
+    "arm": "A",
+    "window": 7,
+    "models": [
+      "actor",
+      "aligned"
+    ],
+    "Hz": 30,
+    "ticks": 30
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "run_id": "sim27_packet_01",
+  "budget": 16864,
+  "version": "v2.7",
+  "mode": "prospective",
+  "source": "cc6ade26a99d1249b9a63fa82815a4d051dc0cf1",
+  "history": [
+    "reports/v2.5/V25.md",
+    "reports/v2.6/V26.md"
+  ],
+  "goal": "对齐五拍目标，区分 INTACT 结构、历史、目标与状态通道，评估低运动拒绝、四包递推及独立双臂物理反馈。",
+  "protocol": "experiments/v2.7/PROTOCOL.md",
+  "hypotheses": [
+    "packet_aligned-actor",
+    "packet_aligned-matched",
+    "packet_aligned-nohist",
+    "packet_aligned-nogoal",
+    "packet_aligned-nostate"
+  ],
+  "baseline": "同初值、同真机窗口顺序，A 为 400 步纯真机，R 为第 200 步，E 为 200 步仿真后 200 步真机。",
+  "criteria": "每项在 E 组按整轨和种子配对，三任务 95% 区间上界均低于零才支持。未校正多重比较。",
+  "level": "independent_mujoco",
+  "metrics": [
+    "packet_mm",
+    "goal_mm",
+    "goal250_mm",
+    "rel_px",
+    "autoregressive_mm",
+    "command_mm",
+    "demonstration_mm",
+    "recovery_mm"
+  ],
+  "population": "Within original training split. Per task 12 real and 12 sim fit, 8 calibration, 16 internal scoring tracks. 16 windows each. 56 prediction shards x R/A/E, plus 64 independent MuJoCo branches.",
+  "next": "分离动作头交互项与宽度效应，检验动态刷新和多包训练能否降低累积误差，并扩展跨任务物理复核。",
+  "rules": {
+    "packet_aligned-actor": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_aligned-matched": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_aligned-nohist": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_aligned-nogoal": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    },
+    "packet_aligned-nostate": {
+      "groups": [
+        "blocks",
+        "fruit",
+        "buttons"
+      ],
+      "direction": "lt",
+      "threshold": 0
+    }
+  }
+}
